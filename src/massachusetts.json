@@ -1,0 +1,868 @@
+[
+  {
+    "file": "aiboston.asp",
+    "name": "Art Institute of Boston",
+    "city": "Boston",
+    "change": "Merged",
+    "holder": "Lesley University",
+    "aliases": [
+      "School of Practical Art"
+    ]
+  },
+  {
+    "file": "andoverjr.asp",
+    "name": "Andover Junior College",
+    "city": "Andover",
+    "change": "Closed",
+    "holder": "Parchment",
+    "end": 1979,
+    "note": "If Parchment cannot supply a copy, the state suggests searching for Bay State College through the National Student Clearinghouse."
+  },
+  {
+    "file": "andoverschool-a-new.html",
+    "name": "Andover School of Business",
+    "city": "Andover",
+    "change": "Closed",
+    "holder": "Kinyon Campbell Business School",
+    "end": 1970
+  },
+  {
+    "file": "andoverschool-s-new.html",
+    "name": "Andover School of Business",
+    "city": "Springfield",
+    "change": "Closed",
+    "holder": "Lincoln Technical Institute",
+    "end": 1970
+  },
+  {
+    "file": "aquinas.html",
+    "name": "Aquinas College",
+    "city": "Milton and Newton",
+    "change": "Closed",
+    "holder": "Regis College",
+    "end": 2000
+  },
+  {
+    "file": "atlanticunion.html",
+    "name": "Atlantic Union College",
+    "city": "Lancaster",
+    "change": "Closed",
+    "holder": "Parchment"
+  },
+  {
+    "file": "augustiniancollege.html",
+    "name": "Augustinian College of the Merrimack Valley",
+    "city": "North Andover",
+    "change": "Renamed",
+    "holder": "Merrimack College",
+    "end": 1969
+  },
+  {
+    "file": "augustinianfathers.html",
+    "name": "Augustinian Fathers of the Assumption",
+    "city": "Worcester",
+    "change": "Renamed",
+    "holder": "Assumption College",
+    "aliases": [
+      "Society of the Augustinian Fathers of the Assumption"
+    ]
+  },
+  {
+    "file": "babson.html",
+    "name": "Babson Institute",
+    "city": "Wellesley",
+    "change": "Renamed",
+    "holder": "Babson College",
+    "end": 1969
+  },
+  {
+    "file": "barrington.asp",
+    "name": "Barrington College",
+    "city": "Wenham",
+    "change": "Merged",
+    "holder": "Gordon College",
+    "aliases": [
+      "Bethel Bible Training School",
+      "Dudley Bible Institute",
+      "Providence Bible Institute"
+    ]
+  },
+  {
+    "file": "baypath.html",
+    "name": "Bay Path Junior College",
+    "city": "Longmeadow",
+    "change": "Renamed",
+    "holder": "Bay Path University",
+    "aliases": [
+      "Bay Path Institute of Commerce"
+    ]
+  },
+  {
+    "file": "baystatejr.asp",
+    "name": "Bay State Junior College",
+    "city": "Boston",
+    "change": "Closed",
+    "holder": "Parchment",
+    "note": "If Parchment cannot supply a copy, the state suggests searching for Bay State College through the National Student Clearinghouse."
+  },
+  {
+    "file": "baystate.asp",
+    "name": "Bay State College",
+    "city": "Boston",
+    "change": "Closed",
+    "holder": "Parchment",
+    "end": 2023,
+    "note": "If Parchment cannot supply a copy, the state suggests searching for Bay State College through the National Student Clearinghouse."
+  },
+  {
+    "file": "becker.html",
+    "name": "Becker Junior College",
+    "city": "Worcester",
+    "change": "Renamed",
+    "holder": "Worcester State University",
+    "aliases": [
+      "Becker Business College",
+      "Becker College of Business Administration and Secretarial Science"
+    ]
+  },
+  {
+    "file": "beckercollege.html",
+    "name": "Becker College",
+    "city": "Worcester / Leicester",
+    "change": "Listed",
+    "holder": "Worcester State University"
+  },
+  {
+    "file": "bentley.html",
+    "name": "Bentley School of Accounting and Finance",
+    "city": "Waltham",
+    "change": "Renamed",
+    "holder": "Bentley College",
+    "end": 1971
+  },
+  {
+    "file": "bostonbusiness.html",
+    "name": "Boston Business School",
+    "city": "Boston",
+    "change": "Merged",
+    "holder": "Roxbury Community College",
+    "end": 1984
+  },
+  {
+    "file": "bostonconserv.html",
+    "name": "Boston Conservatory of Music",
+    "city": "Boston",
+    "change": "Merged",
+    "holder": "Berklee registrar"
+  },
+  {
+    "file": "emerson.html",
+    "name": "Emerson College of Oratory",
+    "city": "Boston",
+    "change": "Renamed",
+    "holder": "Emerson College",
+    "aliases": [
+      "Monroe College of Oratory",
+      "Boston Conservatory of Oratory"
+    ]
+  },
+  {
+    "file": "bostonstate.html",
+    "name": "Boston State College",
+    "city": "Boston",
+    "change": "Merged",
+    "holder": "University of Massachusetts Boston",
+    "end": 1982,
+    "aliases": [
+      "State College at Boston",
+      "Boston Normal School",
+      "State Teachers College at Boston",
+      "Teachers College of the City of Boston"
+    ]
+  },
+  {
+    "file": "bradford.html",
+    "name": "Bradford College",
+    "city": "Bradford",
+    "change": "Closed",
+    "holder": "Merrimack College",
+    "end": 2000,
+    "aliases": [
+      "Bradford Junior College",
+      "Bradford Academy"
+    ]
+  },
+  {
+    "file": "semass.html",
+    "name": "Southeastern Massachusetts University",
+    "city": "North Dartmouth",
+    "change": "Renamed",
+    "holder": "University of Massachusetts Dartmouth",
+    "end": 1991,
+    "aliases": [
+      "Southeastern Massachusetts Technological Institute",
+      "Bradford Durfee College of Technology",
+      "Bradford Durfee Technical Institute",
+      "Bradford Durfee Textile School",
+      "New Bedford Institute of Technology",
+      "New Bedford Textile School"
+    ]
+  },
+  {
+    "file": "bradfordschool.asp",
+    "name": "Bradford School",
+    "city": "Boston",
+    "change": "Closed",
+    "holder": "Parchment",
+    "note": "If Parchment cannot supply a copy, the state suggests searching for Bay State College through the National Student Clearinghouse."
+  },
+  {
+    "file": "bryantmc.html",
+    "name": "Bryant-McIntosh College",
+    "city": "Lawrence",
+    "change": "Closed",
+    "holder": "Southern New Hampshire University",
+    "end": 1975,
+    "aliases": [
+      "Bryant-McIntosh Junior College"
+    ]
+  },
+  {
+    "file": "bryantstratton.html",
+    "name": "Bryant and Stratton Commercial School",
+    "city": "Boston",
+    "change": "Closed",
+    "holder": "University of Massachusetts Amherst",
+    "end": 1975,
+    "aliases": [
+      "Bryant and Stratton Business Institute"
+    ]
+  },
+  {
+    "file": "burdett.asp",
+    "name": "Burdett College",
+    "city": "Boston/Worcester",
+    "change": "Closed",
+    "holder": "Parchment",
+    "end": 1999,
+    "aliases": [
+      "Burdett School of Business"
+    ],
+    "note": "If Parchment cannot supply a copy, the state suggests searching for Bay State College through the National Student Clearinghouse."
+  },
+  {
+    "file": "calvin.html",
+    "name": "Calvin Coolidge College",
+    "city": "Boston",
+    "change": "Closed",
+    "holder": "New England Law",
+    "end": 1969
+  },
+  {
+    "file": "cambridge.asp",
+    "name": "Cambridge College",
+    "city": "Cambridge",
+    "change": "Merged",
+    "holder": "Bay Path University"
+  },
+  {
+    "file": "cambridgejr.html",
+    "name": "Cambridge Junior College",
+    "city": "Cambridge",
+    "change": "Closed",
+    "holder": "Lesley College",
+    "end": 1974
+  },
+  {
+    "file": "grahm.html",
+    "name": "Grahm Junior College",
+    "city": "Boston",
+    "change": "Closed",
+    "holder": "University of Massachusetts Amherst",
+    "end": 1989,
+    "aliases": [
+      "Cambridge School of Business"
+    ]
+  },
+  {
+    "file": "cardinalcushing.html",
+    "name": "Cardinal Cushing College",
+    "city": "Brookline",
+    "change": "Closed",
+    "holder": "Sisters of the Holy Cross Archives",
+    "end": 1972
+  },
+  {
+    "file": "cnect.html",
+    "name": "Central New England College of Technology",
+    "city": "Worcester",
+    "change": "Closed",
+    "holder": "Nichols College",
+    "end": 1989
+  },
+  {
+    "file": "chamberlayne.html",
+    "name": "Chamberlayne Junior College",
+    "city": "Boston",
+    "change": "Merged",
+    "holder": "University of Massachusetts Amherst",
+    "end": 1979
+  },
+  {
+    "file": "chandler.asp",
+    "name": "Chandler School",
+    "city": "Boston",
+    "change": "Closed",
+    "holder": "Parchment",
+    "end": 1979,
+    "note": "If Parchment cannot supply a copy, the state suggests searching for Bay State College through the National Student Clearinghouse."
+  },
+  {
+    "file": "charles.asp",
+    "name": "Charles Sposato Graduate School of Education",
+    "city": "Boston",
+    "change": "Closed",
+    "holder": "Parchment",
+    "end": 2023
+  },
+  {
+    "file": "sacredheart.html",
+    "name": "College of the Sacred Heart",
+    "city": "Fall River",
+    "change": "Closed",
+    "holder": "Diocese of Fall River",
+    "end": 1989
+  },
+  {
+    "file": "coyneschool.html",
+    "name": "Coyne School of Technical Electricity",
+    "city": "Boston",
+    "change": "Merged",
+    "holder": "University of Massachusetts Amherst"
+  },
+  {
+    "file": "enc.asp",
+    "name": "Eastern Nazarene College",
+    "city": "Quincy",
+    "change": "Closed",
+    "holder": "Mount Vernon Nazarene University",
+    "end": 2025
+  },
+  {
+    "file": "episcopaldivinity.html",
+    "name": "Episcopal Divinity School",
+    "city": "Cambridge",
+    "change": "Closed",
+    "holder": "Union Theological Seminary",
+    "end": 2017
+  },
+  {
+    "file": "stonehill.html",
+    "name": "Foundation of Our Lady of the Holy Cross",
+    "city": "Easton",
+    "change": "Renamed",
+    "holder": "Stonehill College"
+  },
+  {
+    "file": "french.html",
+    "name": "French American College",
+    "city": "Springfield",
+    "change": "Renamed",
+    "holder": "American International College",
+    "end": 1904,
+    "aliases": [
+      "French Protestant College"
+    ]
+  },
+  {
+    "file": "garland.html",
+    "name": "Garland Junior College",
+    "city": "Boston",
+    "change": "Merged",
+    "holder": "Simmons College",
+    "end": 1989
+  },
+  {
+    "file": "sanfordbrown.html",
+    "name": "Sanford-Brown College",
+    "city": "Boston",
+    "change": "Closed",
+    "holder": "Career Education Corporation",
+    "end": 2014,
+    "aliases": [
+      "Gibbs College of Boston, Inc., a Private Two-Year College",
+      "Gibbs College of Boston"
+    ]
+  },
+  {
+    "file": "gordon.html",
+    "name": "Gordon College of Theology and Mission",
+    "city": "Wenham",
+    "change": "Renamed",
+    "holder": "Gordon College",
+    "aliases": [
+      "Gordon Bible College",
+      "Gordon Bible Institute"
+    ]
+  },
+  {
+    "file": "gordondiv.asp",
+    "name": "Gordon Divinity School",
+    "city": "Wenham",
+    "change": "Merged",
+    "holder": "Gordon College"
+  },
+  {
+    "file": "hamden.html",
+    "name": "Hamden School of Pharmacy",
+    "city": "Chicopee/Willimansett/Holyoke",
+    "change": "Closed",
+    "holder": "Massachusetts College of Pharmacy and Health Sciences",
+    "aliases": [
+      "Western Massachusetts School of Pharmacy"
+    ]
+  },
+  {
+    "file": "hebrew.html",
+    "name": "Hebrew Teachers College",
+    "city": "Newton",
+    "change": "Renamed",
+    "holder": "Hebrew College"
+  },
+  {
+    "file": "highmeadows.asp",
+    "name": "High Meadows Graduate School of Teaching and Learning",
+    "city": "Cambridge",
+    "change": "Closed",
+    "holder": "Parchment",
+    "end": 2022,
+    "aliases": [
+      "Woodrow Wilson Academy of Teaching and Learning"
+    ]
+  },
+  {
+    "file": "holliston.html",
+    "name": "Holliston Junior College",
+    "city": "Lenox",
+    "change": "Closed",
+    "holder": "Lasell University",
+    "end": 1989
+  },
+  {
+    "file": "hyannis.html",
+    "name": "Hyannis State Teachers College",
+    "city": "Barnstable",
+    "change": "Closed",
+    "holder": "Bridgewater State College",
+    "end": 1944,
+    "aliases": [
+      "State Normal School"
+    ]
+  },
+  {
+    "file": "ymcac.html",
+    "name": "International Young Men's Christian Association College",
+    "city": "Springfield",
+    "change": "Renamed",
+    "holder": "Springfield College",
+    "aliases": [
+      "Young Men's Christian Association and Training School"
+    ]
+  },
+  {
+    "file": "mco.html",
+    "name": "Massachusetts College of Optometry",
+    "city": "Boston",
+    "change": "Renamed",
+    "holder": "New England College of Optometry",
+    "end": 1976,
+    "aliases": [
+      "Massachusetts School of Optometry",
+      "Klein School of Optics"
+    ]
+  },
+  {
+    "file": "lancaster.html",
+    "name": "Lancaster Junior College",
+    "city": "Lancaster",
+    "change": "Renamed",
+    "holder": "Parchment",
+    "end": 1922,
+    "aliases": [
+      "South Lancaster Academy"
+    ]
+  },
+  {
+    "file": "lecordonbleu.html",
+    "name": "Le Cordon Bleu",
+    "city": "Cambridge",
+    "change": "Closed",
+    "holder": "Parchment",
+    "end": 2017
+  },
+  {
+    "file": "leicester.html",
+    "name": "Leicester Junior College",
+    "city": "Leicester",
+    "change": "Merged",
+    "holder": "Verdolino & Lowey",
+    "end": 1977,
+    "aliases": [
+      "Leicester Academy"
+    ]
+  },
+  {
+    "file": "lesley.html",
+    "name": "Lesley College",
+    "city": "Cambridge",
+    "change": "Renamed",
+    "holder": "Lesley University"
+  },
+  {
+    "file": "lowellstate.html",
+    "name": "Lowell State College",
+    "city": "Lowell",
+    "change": "Merged",
+    "holder": "University of Massachusetts Lowell",
+    "end": 1975
+  },
+  {
+    "file": "lowelltech.html",
+    "name": "Lowell Technological Institute",
+    "city": "Lowell",
+    "change": "Merged",
+    "holder": "University of Massachusetts Lowell",
+    "end": 1975
+  },
+  {
+    "file": "marian.html",
+    "name": "Marian Court College",
+    "city": "Swampscott",
+    "change": "Closed",
+    "holder": "Parchment",
+    "end": 2015
+  },
+  {
+    "file": "mspp.html",
+    "name": "Massachusetts School of Professional Psychology",
+    "city": "Newton",
+    "change": "Renamed",
+    "holder": "William James College"
+  },
+  {
+    "file": "mountida.asp",
+    "name": "Mount Ida College",
+    "city": "Newton",
+    "change": "Closed",
+    "holder": "Parchment",
+    "end": 2018
+  },
+  {
+    "file": "ngs.asp",
+    "name": "National Graduate School of Quality Management",
+    "city": "Falmouth",
+    "change": "Merged",
+    "holder": "Bay Path University",
+    "aliases": [
+      "Total Quality Management The Master’s Degree",
+      "The Falmouth Institute of Quality Systems Management, Inc."
+    ]
+  },
+  {
+    "file": "newenglandcollege.asp",
+    "name": "New England College of Business and Finance",
+    "city": "Boston",
+    "change": "Merged",
+    "holder": "Bay Path University",
+    "aliases": [
+      "New England College of Finance, LLC",
+      "New England College of Finance, Inc."
+    ]
+  },
+  {
+    "file": "nefmc.html",
+    "name": "New England Female Medical College",
+    "city": "Boston",
+    "change": "Merged",
+    "holder": "Boston University School of Medicine",
+    "end": 1873
+  },
+  {
+    "file": "neiafas.html",
+    "name": "New England Institute of Applied Funeral Arts and Sciences",
+    "city": "Boston",
+    "change": "Merged",
+    "holder": "University of Massachusetts Amherst",
+    "end": 1989
+  },
+  {
+    "file": "newenglandinstituteofart.asp",
+    "name": "New England Institute of Art",
+    "city": "Boston",
+    "change": "Closed",
+    "holder": "Parchment",
+    "aliases": [
+      "New England Institute of Art & Communications",
+      "Massachusetts Communications College",
+      "Northeast College of Communications",
+      "Northeast Broadcasting School"
+    ]
+  },
+  {
+    "file": "nesa.html",
+    "name": "New England School of Acupuncture (NESA)",
+    "city": "Worcester",
+    "change": "Merged",
+    "holder": "MCPHS University",
+    "end": 2016,
+    "aliases": [
+      "New England School of Acupuncture"
+    ]
+  },
+  {
+    "file": "newbury.html",
+    "name": "Newbury College",
+    "city": "Brookline",
+    "change": "Closed",
+    "holder": "Lasell University",
+    "aliases": [
+      "Newbury School of Business",
+      "Newbury Junior College"
+    ]
+  },
+  {
+    "file": "newtonsacred.html",
+    "name": "Newton College of the Sacred Heart",
+    "city": "Newton",
+    "change": "Merged",
+    "holder": "Boston College",
+    "end": 1974
+  },
+  {
+    "file": "newtonjr.html",
+    "name": "Newton Junior College",
+    "city": "Newton",
+    "change": "Closed",
+    "holder": "Newton Special Education Pupil Personnel Services",
+    "end": 1976
+  },
+  {
+    "file": "nichols.html",
+    "name": "Nichols College of Business Administration",
+    "city": "Dudley",
+    "change": "Renamed",
+    "holder": "Nichols College",
+    "end": 1971,
+    "aliases": [
+      "Nichols Junior College",
+      "Nichols Academy"
+    ]
+  },
+  {
+    "file": "northampton.html",
+    "name": "Northampton Junior College",
+    "city": "Northampton",
+    "change": "Closed",
+    "holder": "American International College",
+    "end": 1973
+  },
+  {
+    "file": "northeastern.html",
+    "name": "Northeastern University of the YMCA",
+    "city": "Boston",
+    "change": "Renamed",
+    "holder": "Northeastern University",
+    "aliases": [
+      "Northeastern College of the Boston YMCA"
+    ]
+  },
+  {
+    "file": "norton.html",
+    "name": "Norton Female Seminary",
+    "city": "Norton",
+    "change": "Renamed",
+    "holder": "Wheaton College"
+  },
+  {
+    "file": "oblate.html",
+    "name": "Oblate College and Seminary",
+    "city": "Natick",
+    "change": "Closed",
+    "holder": "Oblate Provincial House",
+    "end": 1974
+  },
+  {
+    "file": "perry.html",
+    "name": "Perry Normal School",
+    "city": "Boston",
+    "change": "Merged",
+    "holder": "Curry College",
+    "end": 1974
+  },
+  {
+    "file": "pinemanor.asp",
+    "name": "Pine Manor College",
+    "city": "Chestnut Hill",
+    "change": "Closed",
+    "holder": "Boston College",
+    "end": 2022,
+    "aliases": [
+      "Pine Manor Junior College"
+    ]
+  },
+  {
+    "file": "portia.html",
+    "name": "Portia Law School",
+    "city": "Boston",
+    "change": "Closed",
+    "holder": "New England Law",
+    "end": 1969
+  },
+  {
+    "file": "post.html",
+    "name": "Post Institute",
+    "city": "Worcester",
+    "change": "Merged",
+    "holder": "Verdolino & Lowey",
+    "end": 1932
+  },
+  {
+    "file": "radcliffe.html",
+    "name": "Radcliffe College",
+    "city": "Cambridge",
+    "change": "Merged",
+    "holder": "Harvard University",
+    "end": 1999,
+    "aliases": [
+      "Society for the Collegiate Instruction of Women"
+    ]
+  },
+  {
+    "file": "regis.html",
+    "name": "Regis College for Women",
+    "city": "Weston",
+    "change": "Renamed",
+    "holder": "Regis College"
+  },
+  {
+    "file": "expression.html",
+    "name": "School of Expression",
+    "city": "Milton",
+    "change": "Renamed",
+    "holder": "Curry College",
+    "end": 1943,
+    "aliases": [
+      "School of Elocution and Expression"
+    ]
+  },
+  {
+    "file": "simmons.html",
+    "name": "Simmons Female College",
+    "city": "Boston",
+    "change": "Renamed",
+    "holder": "Simmons College"
+  },
+  {
+    "file": "snesl.html",
+    "name": "Southern New England School of Law",
+    "city": "Dartmouth",
+    "change": "Closed",
+    "holder": "University of Massachusetts Dartmouth",
+    "end": 2010
+  },
+  {
+    "file": "stanley.html",
+    "name": "Stanley College",
+    "city": "Brookline",
+    "change": "Closed",
+    "holder": "Archdiocese TV Center",
+    "end": 1959
+  },
+  {
+    "file": "stevens.html",
+    "name": "Stevens College",
+    "city": "Hubbardston",
+    "change": "Closed",
+    "holder": "Verdolino & Lowey",
+    "end": 1971
+  },
+  {
+    "file": "swain.html",
+    "name": "Swain School of Design",
+    "city": "New Bedford",
+    "change": "Merged",
+    "holder": "University of Massachusetts Dartmouth",
+    "end": 1988
+  },
+  {
+    "file": "swedenborg.html",
+    "name": "Swedenborg School of Religion",
+    "city": "Newton",
+    "change": "Closed",
+    "holder": "The General Convention of the New Jerusalem",
+    "end": 2001
+  },
+  {
+    "file": "vesper.html",
+    "name": "Vesper George School of Art",
+    "city": "Boston",
+    "change": "Closed",
+    "holder": "Lesley University",
+    "end": 1983
+  },
+  {
+    "file": "wang.html",
+    "name": "Wang Institute",
+    "city": "Tyngsboro",
+    "change": "Merged",
+    "holder": "Boston University",
+    "end": 1971
+  },
+  {
+    "file": "wellesley.html",
+    "name": "Wellesley Female Seminary",
+    "city": "Wellesley",
+    "change": "Renamed",
+    "holder": "Wellesley College"
+  },
+  {
+    "file": "wheaton.html",
+    "name": "Wheaton Female Seminary",
+    "city": "Norton",
+    "change": "Renamed",
+    "holder": "Wheaton College"
+  },
+  {
+    "file": "wheelock.html",
+    "name": "Wheelock School",
+    "city": "Boston",
+    "change": "Merged",
+    "holder": "Boston University"
+  },
+  {
+    "file": "wpi.html",
+    "name": "Worcester County Free Institute of Industrial Science",
+    "city": "Worcester",
+    "change": "Renamed",
+    "holder": "Worcester Polytechnic Institute"
+  },
+  {
+    "file": "wti.html",
+    "name": "Worcester Technical Institute",
+    "city": "Worcester",
+    "change": "Merged",
+    "holder": "Worcester Technical High School",
+    "end": 1997,
+    "aliases": [
+      "Worcester Industrial Technical Institute"
+    ]
+  },
+  {
+    "file": "worcesterjr.html",
+    "name": "Worcester Junior College",
+    "city": "Worcester",
+    "change": "Closed",
+    "holder": "Nichols College",
+    "end": 1989
+  }
+]

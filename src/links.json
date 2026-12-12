@@ -1,0 +1,1372 @@
+{
+  "https://alumni.snhu.edu/alumni-resources/order-transcripts": {
+    "checked": "2026-12-12T19:47:10.328Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:10.328Z"
+  },
+  "https://arr.usc.edu/transcripts-services/": {
+    "checked": "2026-12-12T19:47:10.274Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:10.274Z"
+  },
+  "https://arr.usc.edu/verification/": {
+    "checked": "2026-12-12T19:47:10.612Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:10.612Z"
+  },
+  "https://bulletins.nyu.edu/nyu/student-services/transcripts/": {
+    "checked": "2026-12-12T19:47:10.165Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:10.165Z"
+  },
+  "https://drexel.edu/registrar/records-calendars/transcripts": {
+    "checked": "2026-12-12T19:47:10.469Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:10.469Z"
+  },
+  "https://enrollmentmanagement.baruch.cuny.edu/registrar/transcript-request/": {
+    "checked": "2026-12-12T19:47:21.193Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:21.193Z"
+  },
+  "https://howard.edu/registrar/transcripts": {
+    "checked": "2026-12-12T19:47:10.870Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:10.870Z"
+  },
+  "https://manoa.hawaii.edu/registrar/student-records/ordering-transcript/": {
+    "checked": "2026-12-12T19:47:11.900Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:11.900Z"
+  },
+  "https://moore.edu/academics/uarts-transcript-services/": {
+    "checked": "2026-12-12T19:47:10.353Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:10.353Z"
+  },
+  "https://moore.edu/alumni/how-to-stay-connected/": {
+    "checked": "2026-12-12T19:47:10.725Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:10.725Z"
+  },
+  "https://offices.austincc.edu/alumni/acc-alumni-network-order-a-transcript/": {
+    "checked": "2026-12-12T19:47:10.901Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:10.901Z"
+  },
+  "https://olemiss.edu/registrar/transcripts/": {
+    "checked": "2026-12-12T19:47:10.820Z",
+    "code": 403,
+    "status": "unknown"
+  },
+  "https://onestop.umn.edu/academics/transcripts-and-grades/transcripts": {
+    "checked": "2026-12-12T19:47:11.021Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:11.021Z"
+  },
+  "https://onestop.utexas.edu/student-records/transcripts-other-records/official-transcripts/how-to-order/": {
+    "checked": "2026-12-12T19:47:11.058Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:11.058Z"
+  },
+  "https://onestop.utk.edu/registration-records/transcripts-academic-history/": {
+    "checked": "2026-12-12T19:47:11.156Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:11.156Z"
+  },
+  "https://onestop.utk.edu/registration-records/enrollment-verification/": {
+    "checked": "2026-12-12T19:47:11.681Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:11.681Z"
+  },
+  "https://purdue.edu/registrar/records/transcripts/": {
+    "checked": "2026-12-12T19:47:11.381Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:11.381Z"
+  },
+  "https://records.nmsu.edu/forms/transcripts.html": {
+    "checked": "2026-12-12T19:47:11.469Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:11.469Z"
+  },
+  "https://records.nmsu.edu/forms/online-services.html": {
+    "checked": "2026-12-12T19:47:11.806Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:11.806Z"
+  },
+  "https://reg.msu.edu/Transcripts/Transcript.aspx?FormType=MailIn": {
+    "checked": "2026-12-12T19:47:11.324Z",
+    "code": 200,
+    "status": "review",
+    "webReview": true
+  },
+  "https://reg.uga.edu/student-records/transcripts/": {
+    "checked": "2026-12-12T19:47:11.502Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:11.502Z"
+  },
+  "https://registrar.asu.edu/transcripts": {
+    "checked": "2026-12-12T19:47:11.749Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:11.749Z"
+  },
+  "https://registrar.berkeley.edu/academic-records/official-transcripts/": {
+    "checked": "2026-12-12T19:47:12.305Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:12.305Z"
+  },
+  "https://registrar.brown.edu/students/academic-records/transcript-requests/ordering-options": {
+    "checked": "2026-12-12T19:47:11.911Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:11.911Z"
+  },
+  "https://registrar.columbia.edu/content/transcripts": {
+    "checked": "2026-12-12T19:47:11.990Z",
+    "code": 403,
+    "status": "unknown",
+    "webReview": true
+  },
+  "https://registrar.cornell.edu/students/transcripts/ordering-official-transcript": {
+    "checked": "2026-12-12T19:47:12.109Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:12.109Z"
+  },
+  "https://registrar.duke.edu/student-records/transcripts-verifications/": {
+    "checked": "2026-12-12T19:47:12.264Z",
+    "code": 200,
+    "status": "review"
+  },
+  "https://registrar.emory.edu/students/transcripts.html": {
+    "checked": "2026-12-12T19:47:12.343Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:12.343Z"
+  },
+  "https://registrar.fas.harvard.edu/transcripts": {
+    "checked": "2026-12-12T19:47:12.392Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:12.392Z"
+  },
+  "https://registrar.fas.harvard.edu/diplomas": {
+    "checked": "2026-12-12T19:47:12.738Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:12.738Z"
+  },
+  "https://registrar.fas.harvard.edu/degree-enrollment-verification": {
+    "checked": "2026-12-12T19:47:13.084Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:13.084Z"
+  },
+  "https://registrar.gatech.edu/info/transcript-orders": {
+    "checked": "2026-12-12T19:47:12.388Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:12.388Z"
+  },
+  "https://registrar.georgetown.edu/records/transcripts/": {
+    "checked": "2026-12-12T19:47:12.430Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:12.430Z"
+  },
+  "https://registrar.gwu.edu/transcripts": {
+    "checked": "2026-12-12T19:47:12.686Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:12.686Z"
+  },
+  "https://registrar.ku.edu/order-transcript": {
+    "checked": "2026-12-12T19:47:12.961Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:12.961Z"
+  },
+  "https://registrar.missouri.edu/transcripts-certifications/": {
+    "checked": "2026-12-12T19:47:12.930Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:12.930Z"
+  },
+  "https://registrar.mit.edu/transcripts-records/transcripts-certifications-letters/transcripts/ordering-transcripts": {
+    "checked": "2026-12-12T19:47:12.792Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:12.792Z"
+  },
+  "https://registrar.mit.edu/transcripts-records/diplomas/replacement-diplomas": {
+    "checked": "2026-12-12T19:47:13.122Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:13.122Z"
+  },
+  "https://registrar.mit.edu/transcripts-records/transcripts-certifications-letters": {
+    "checked": "2026-12-12T19:47:13.450Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:13.450Z"
+  },
+  "https://registrar.nd.edu/transcripts/": {
+    "checked": "2026-12-12T19:47:12.905Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:12.905Z"
+  },
+  "https://registrar.northeastern.edu/article/transcript-requests/": {
+    "checked": "2026-12-12T19:47:13.780Z",
+    "code": 200,
+    "status": "redirect",
+    "lastSuccess": "2026-12-12T19:47:13.780Z",
+    "destination": "https://service.northeastern.edu/registrar?id=kb_article_view&sysparm_article=KB000019947"
+  },
+  "https://registrar.osu.edu/student-hub/transcripts-and-verifications/transcript-ordering-non-law/": {
+    "checked": "2026-12-12T19:47:13.292Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:13.292Z"
+  },
+  "https://registrar.princeton.edu/student-and-alumni-services/transcript-and-verification-services": {
+    "checked": "2026-12-12T19:47:13.331Z",
+    "code": 403,
+    "status": "unknown",
+    "webReview": true
+  },
+  "https://registrar.rice.edu/students/transcripts": {
+    "checked": "2026-12-12T19:47:13.525Z",
+    "code": 406,
+    "status": "unknown",
+    "webReview": true
+  },
+  "https://registrar.syr.edu/students/transcripts/": {
+    "checked": "2026-12-12T19:47:18.278Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:18.278Z"
+  },
+  "https://registrar.temple.edu/transcripts": {
+    "checked": "2026-12-12T19:47:14.047Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:14.047Z"
+  },
+  "https://registrar.ua.edu/student-services/transcripts/": {
+    "checked": "2026-12-12T19:47:14.123Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:14.123Z"
+  },
+  "https://registrar.uark.edu/student-records/transcript-request.php": {
+    "checked": "2026-12-12T19:47:13.913Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:13.913Z"
+  },
+  "https://registrar.ucdavis.edu/records/transcripts": {
+    "checked": "2026-12-12T19:47:13.842Z",
+    "code": 403,
+    "status": "unknown",
+    "webReview": true
+  },
+  "https://registrar.ucf.edu/transcript-request/": {
+    "checked": "2026-12-12T19:47:14.332Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:14.332Z"
+  },
+  "https://registrar.uchicago.edu/records/transcripts/": {
+    "checked": "2026-12-12T19:47:14.915Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:14.915Z"
+  },
+  "https://registrar.ucla.edu/student-records/academic-transcript/order-an-academic-transcript": {
+    "checked": "2026-12-12T19:47:14.331Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:14.331Z"
+  },
+  "https://registrar.uconn.edu/transcripts/": {
+    "checked": "2026-12-12T19:47:15.871Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:15.871Z"
+  },
+  "https://registrar.ufl.edu/services/transcripts": {
+    "checked": "2026-12-12T19:47:14.660Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:14.660Z"
+  },
+  "https://registrar.uiowa.edu/academic-records/transcripts": {
+    "checked": "2026-12-12T19:47:14.661Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:14.661Z"
+  },
+  "https://registrar.uky.edu/transcripts": {
+    "checked": "2026-12-12T19:47:15.067Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:15.067Z"
+  },
+  "https://registrar.umd.edu/grades-records/transcripts": {
+    "checked": "2026-12-12T19:47:14.782Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:14.782Z"
+  },
+  "https://registrar.unl.edu/student-resources/transcripts/former-students/": {
+    "checked": "2026-12-12T19:47:15.213Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:15.213Z"
+  },
+  "https://registrar.uoregon.edu/transcripts": {
+    "checked": "2026-12-12T19:47:15.225Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:15.225Z"
+  },
+  "https://registrar.utah.edu/transcripts/order-transcript.php": {
+    "checked": "2026-12-12T19:47:15.420Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:15.420Z"
+  },
+  "https://registrar.vanderbilt.edu/transcripts/": {
+    "checked": "2026-12-12T19:47:15.756Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:15.756Z"
+  },
+  "https://registrar.vanderbilt.edu/international/certifications-and-verifications/": {
+    "checked": "2026-12-12T19:47:16.284Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:16.284Z"
+  },
+  "https://registrar.virginia.edu/transcript": {
+    "checked": "2026-12-12T19:47:15.491Z",
+    "code": 403,
+    "status": "unknown",
+    "webReview": true
+  },
+  "https://registrar.washington.edu/transcripts/": {
+    "checked": "2026-12-12T19:47:15.606Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:15.606Z"
+  },
+  "https://registrar.wisc.edu/transcript/": {
+    "checked": "2026-12-12T19:47:16.195Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:16.195Z"
+  },
+  "https://registrar.wvu.edu/academic-records/request-transcript": {
+    "checked": "2026-12-12T19:47:15.860Z",
+    "code": 403,
+    "status": "unknown"
+  },
+  "https://registrar.yale.edu/student-records/transcripts": {
+    "checked": "2026-12-12T19:47:15.896Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:15.896Z"
+  },
+  "https://ro.umich.edu/student-records/transcripts": {
+    "checked": "2026-12-12T19:47:16.003Z",
+    "code": 403,
+    "status": "unknown",
+    "webReview": true
+  },
+  "https://sc.edu/about/offices_and_divisions/registrar/transcripts_and_records/transcripts/": {
+    "checked": "2026-12-12T19:47:16.395Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:16.395Z"
+  },
+  "https://spartancentral.uncg.edu/student-records/transcripts/": {
+    "checked": "2026-12-12T19:47:16.311Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:16.311Z"
+  },
+  "https://srfs.upenn.edu/student-records/transcripts": {
+    "checked": "2026-12-12T19:47:16.444Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:16.444Z"
+  },
+  "https://srfs.upenn.edu/student-records/degrees-diplomas-and-graduation/diplomas": {
+    "checked": "2026-12-12T19:47:19.818Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:19.818Z"
+  },
+  "https://studentaffairs.jhu.edu/registrar/students/transcripts/": {
+    "checked": "2026-12-12T19:47:16.545Z",
+    "code": 403,
+    "status": "unknown",
+    "webReview": true
+  },
+  "https://studentrecords.umaine.edu/transcripts/": {
+    "checked": "2026-12-12T19:47:17.646Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:17.646Z"
+  },
+  "https://students.tufts.edu/registrar/make-request/transcriptsdiplomas": {
+    "checked": "2026-12-12T19:47:26.958Z",
+    "code": 0,
+    "status": "unknown",
+    "webReview": true
+  },
+  "https://students.ucsd.edu/academics/exams-grades-transcripts/transcripts-verifications/ordering-instructions.html": {
+    "checked": "2026-12-12T19:47:17.058Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:17.058Z"
+  },
+  "https://studentservices.stanford.edu/my-academics/request-transcripts-certifications/transcripts/how-do-i-request-official-transcript": {
+    "checked": "2026-12-12T19:47:17.041Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:17.041Z"
+  },
+  "https://transcripts.iu.edu/how_to_order/index.html": {
+    "checked": "2026-12-12T19:47:16.964Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:16.964Z"
+  },
+  "https://transcripts.rutgers.edu/transcripts/": {
+    "checked": "2026-12-12T19:47:17.454Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:17.454Z"
+  },
+  "https://transcripts.verif-y.com/": {
+    "checked": "2026-12-12T19:47:18.069Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:18.069Z"
+  },
+  "https://und.edu/academics/registrar/transcript-request.html": {
+    "checked": "2026-12-12T19:47:17.526Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:17.526Z"
+  },
+  "https://www.albany.edu/saint-rose": {
+    "checked": "2026-12-12T19:47:18.765Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:18.765Z"
+  },
+  "https://www.albany.edu/registrar/students/transcripts": {
+    "checked": "2026-12-12T19:47:19.099Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:19.099Z"
+  },
+  "https://www.babson.edu/registrar/requests/": {
+    "checked": "2026-12-12T19:47:18.020Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:18.020Z"
+  },
+  "https://www.bc.edu/bc-web/offices/student-services/registrar/transcript-requests.html": {
+    "checked": "2026-12-12T19:47:18.227Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:18.227Z"
+  },
+  "https://www.bhcc.edu/studentcentral/academicrecords/academictranscript/": {
+    "checked": "2026-12-12T19:47:18.463Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:18.463Z"
+  },
+  "https://www.bmcc.cuny.edu/registrar/student-resources-forms/transcripts/": {
+    "checked": "2026-12-12T19:47:18.708Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:18.708Z"
+  },
+  "https://www.bu.edu/reg/academics/transcripts/": {
+    "checked": "2026-12-12T19:47:18.953Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:18.953Z"
+  },
+  "https://www.ccp.edu/student-services/academic-support-services/transcripts": {
+    "checked": "2026-12-12T19:47:19.050Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:19.050Z"
+  },
+  "https://www.cmu.edu/hub/registrar/student-records/transcripts/": {
+    "checked": "2026-12-12T19:47:19.028Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:19.028Z"
+  },
+  "https://www.colorado.edu/registrar/alumni/transcripts": {
+    "checked": "2026-12-12T19:47:19.124Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:19.124Z"
+  },
+  "https://www.houghton.edu/current-students/registrar/transcripts/": {
+    "checked": "2026-12-12T19:47:19.437Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:19.437Z"
+  },
+  "https://www.lasell.edu/academics/registrar.html": {
+    "checked": "2026-12-12T19:47:19.652Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:19.652Z"
+  },
+  "https://www.liberty.edu/registrar/transcript-request/": {
+    "checked": "2026-12-12T19:47:19.895Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:19.895Z"
+  },
+  "https://www.lsu.edu/registrar/student-services/transcript.php": {
+    "checked": "2026-12-12T19:47:19.751Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:19.751Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closedinst.asp": {
+    "checked": "2026-12-12T19:47:19.749Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:19.749Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/itt.html": {
+    "checked": "2026-12-12T19:47:20.084Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:20.084Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/aiboston.asp": {
+    "checked": "2026-12-12T19:47:20.459Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:20.459Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/andoverjr.asp": {
+    "checked": "2026-12-12T19:47:20.836Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:20.836Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/andoverschool-a-new.html": {
+    "checked": "2026-12-12T19:47:21.170Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:21.170Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/andoverschool-s-new.html": {
+    "checked": "2026-12-12T19:47:21.513Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:21.513Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/aquinas.html": {
+    "checked": "2026-12-12T19:47:21.892Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:21.892Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/atlanticunion.html": {
+    "checked": "2026-12-12T19:47:22.267Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:22.267Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/augustiniancollege.html": {
+    "checked": "2026-12-12T19:47:22.600Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:22.600Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/augustinianfathers.html": {
+    "checked": "2026-12-12T19:47:22.982Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:22.982Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/babson.html": {
+    "checked": "2026-12-12T19:47:23.319Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:23.319Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/barrington.asp": {
+    "checked": "2026-12-12T19:47:23.698Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:23.698Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/baypath.html": {
+    "checked": "2026-12-12T19:47:24.032Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:24.032Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/baystatejr.asp": {
+    "checked": "2026-12-12T19:47:24.400Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:24.400Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/baystate.asp": {
+    "checked": "2026-12-12T19:47:24.736Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:24.736Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/becker.html": {
+    "checked": "2026-12-12T19:47:25.075Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:25.075Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/beckercollege.html": {
+    "checked": "2026-12-12T19:47:25.467Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:25.467Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/bentley.html": {
+    "checked": "2026-12-12T19:47:25.806Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:25.806Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/bostonbusiness.html": {
+    "checked": "2026-12-12T19:47:26.144Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:26.144Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/bostonconserv.html": {
+    "checked": "2026-12-12T19:47:26.480Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:26.480Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/emerson.html": {
+    "checked": "2026-12-12T19:47:26.850Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:26.850Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/bostonstate.html": {
+    "checked": "2026-12-12T19:47:27.219Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:27.219Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/bradford.html": {
+    "checked": "2026-12-12T19:47:27.607Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:27.607Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/semass.html": {
+    "checked": "2026-12-12T19:47:27.979Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:27.979Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/bradfordschool.asp": {
+    "checked": "2026-12-12T19:47:28.324Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:28.324Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/bryantmc.html": {
+    "checked": "2026-12-12T19:47:28.662Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:28.662Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/bryantstratton.html": {
+    "checked": "2026-12-12T19:47:29.039Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:29.039Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/burdett.asp": {
+    "checked": "2026-12-12T19:47:29.381Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:29.381Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/calvin.html": {
+    "checked": "2026-12-12T19:47:29.760Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:29.760Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/cambridge.asp": {
+    "checked": "2026-12-12T19:47:30.141Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:30.141Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/cambridgejr.html": {
+    "checked": "2026-12-12T19:47:30.479Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:30.479Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/grahm.html": {
+    "checked": "2026-12-12T19:47:30.819Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:30.819Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/cardinalcushing.html": {
+    "checked": "2026-12-12T19:47:31.155Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:31.155Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/cnect.html": {
+    "checked": "2026-12-12T19:47:31.495Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:31.495Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/chamberlayne.html": {
+    "checked": "2026-12-12T19:47:31.886Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:31.886Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/chandler.asp": {
+    "checked": "2026-12-12T19:47:32.224Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:32.224Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/charles.asp": {
+    "checked": "2026-12-12T19:47:32.577Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:32.577Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/sacredheart.html": {
+    "checked": "2026-12-12T19:47:33.010Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:33.010Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/coyneschool.html": {
+    "checked": "2026-12-12T19:47:33.389Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:33.389Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/enc.asp": {
+    "checked": "2026-12-12T19:47:33.766Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:33.766Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/episcopaldivinity.html": {
+    "checked": "2026-12-12T19:47:34.142Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:34.142Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/stonehill.html": {
+    "checked": "2026-12-12T19:47:34.479Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:34.479Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/french.html": {
+    "checked": "2026-12-12T19:47:34.856Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:34.856Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/garland.html": {
+    "checked": "2026-12-12T19:47:35.233Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:35.233Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/sanfordbrown.html": {
+    "checked": "2026-12-12T19:47:35.606Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:35.606Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/gordon.html": {
+    "checked": "2026-12-12T19:47:35.989Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:35.989Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/gordondiv.asp": {
+    "checked": "2026-12-12T19:47:36.366Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:36.366Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/hamden.html": {
+    "checked": "2026-12-12T19:47:36.748Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:36.748Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/hebrew.html": {
+    "checked": "2026-12-12T19:47:37.119Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:37.119Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/highmeadows.asp": {
+    "checked": "2026-12-12T19:47:37.499Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:37.499Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/holliston.html": {
+    "checked": "2026-12-12T19:47:37.869Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:37.869Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/hyannis.html": {
+    "checked": "2026-12-12T19:47:38.209Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:38.209Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/ymcac.html": {
+    "checked": "2026-12-12T19:47:38.553Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:38.553Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/mco.html": {
+    "checked": "2026-12-12T19:47:38.931Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:38.931Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/lancaster.html": {
+    "checked": "2026-12-12T19:47:39.308Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:39.308Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/lecordonbleu.html": {
+    "checked": "2026-12-12T19:47:39.642Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:39.642Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/leicester.html": {
+    "checked": "2026-12-12T19:47:40.025Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:40.025Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/lesley.html": {
+    "checked": "2026-12-12T19:47:40.401Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:40.401Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/lowellstate.html": {
+    "checked": "2026-12-12T19:47:40.781Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:40.781Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/lowelltech.html": {
+    "checked": "2026-12-12T19:47:41.158Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:41.158Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/marian.html": {
+    "checked": "2026-12-12T19:47:41.502Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:41.502Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/mspp.html": {
+    "checked": "2026-12-12T19:47:41.840Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:41.840Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/mountida.asp": {
+    "checked": "2026-12-12T19:47:42.219Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:42.219Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/ngs.asp": {
+    "checked": "2026-12-12T19:47:42.588Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:42.588Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/newenglandcollege.asp": {
+    "checked": "2026-12-12T19:47:42.928Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:42.928Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/nefmc.html": {
+    "checked": "2026-12-12T19:47:43.308Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:43.308Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/neiafas.html": {
+    "checked": "2026-12-12T19:47:43.645Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:43.645Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/newenglandinstituteofart.asp": {
+    "checked": "2026-12-12T19:47:44.033Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:44.033Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/nesa.html": {
+    "checked": "2026-12-12T19:47:44.412Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:44.412Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/newbury.html": {
+    "checked": "2026-12-12T19:47:44.783Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:44.783Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/newtonsacred.html": {
+    "checked": "2026-12-12T19:47:45.160Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:45.160Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/newtonjr.html": {
+    "checked": "2026-12-12T19:47:45.538Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:45.538Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/nichols.html": {
+    "checked": "2026-12-12T19:47:45.876Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:45.876Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/northampton.html": {
+    "checked": "2026-12-12T19:47:46.216Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:46.216Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/northeastern.html": {
+    "checked": "2026-12-12T19:47:46.596Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:46.596Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/norton.html": {
+    "checked": "2026-12-12T19:47:46.937Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:46.937Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/oblate.html": {
+    "checked": "2026-12-12T19:47:47.285Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:47.285Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/perry.html": {
+    "checked": "2026-12-12T19:47:47.663Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:47.663Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/pinemanor.asp": {
+    "checked": "2026-12-12T19:47:48.035Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:48.035Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/portia.html": {
+    "checked": "2026-12-12T19:47:48.377Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:48.377Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/post.html": {
+    "checked": "2026-12-12T19:47:48.747Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:48.747Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/radcliffe.html": {
+    "checked": "2026-12-12T19:47:49.124Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:49.124Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/regis.html": {
+    "checked": "2026-12-12T19:47:49.465Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:49.465Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/expression.html": {
+    "checked": "2026-12-12T19:47:49.801Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:49.801Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/simmons.html": {
+    "checked": "2026-12-12T19:47:50.140Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:50.140Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/snesl.html": {
+    "checked": "2026-12-12T19:47:50.513Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:50.513Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/stanley.html": {
+    "checked": "2026-12-12T19:47:50.851Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:50.851Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/stevens.html": {
+    "checked": "2026-12-12T19:47:51.231Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:51.231Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/swain.html": {
+    "checked": "2026-12-12T19:47:51.606Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:51.606Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/swedenborg.html": {
+    "checked": "2026-12-12T19:47:51.943Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:51.943Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/vesper.html": {
+    "checked": "2026-12-12T19:47:52.284Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:52.284Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/wang.html": {
+    "checked": "2026-12-12T19:47:52.662Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:52.662Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/wellesley.html": {
+    "checked": "2026-12-12T19:47:52.999Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:52.999Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/wheaton.html": {
+    "checked": "2026-12-12T19:47:53.376Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:53.376Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/wheelock.html": {
+    "checked": "2026-12-12T19:47:53.712Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:53.712Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/wpi.html": {
+    "checked": "2026-12-12T19:47:54.090Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:54.090Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/wti.html": {
+    "checked": "2026-12-12T19:47:54.467Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:54.467Z"
+  },
+  "https://www.mass.edu/forstufam/diplomas/closed/worcesterjr.html": {
+    "checked": "2026-12-12T19:47:54.846Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:54.846Z"
+  },
+  "https://www.memphis.edu/registrar/students/records/transcript-official.php": {
+    "checked": "2026-12-12T19:47:19.880Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:19.880Z"
+  },
+  "https://www.mtsu.edu/records/": {
+    "checked": "2026-12-12T19:47:20.084Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:20.084Z"
+  },
+  "https://www.nscc.edu/current-students/student-records-and-forms.php": {
+    "checked": "2026-12-12T19:47:20.355Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:20.355Z"
+  },
+  "https://www.nysed.gov/college-transcripts": {
+    "checked": "2026-12-12T19:47:20.237Z",
+    "code": 0,
+    "status": "unknown"
+  },
+  "https://www.ou.edu/registrar/academic-records/transcripts": {
+    "checked": "2026-12-12T19:47:20.530Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:20.530Z"
+  },
+  "https://www.pa.gov/agencies/education/programs-and-services/instruction/postsecondary-and-adult-education/closed-institutions": {
+    "checked": "2026-12-12T19:47:20.431Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:20.431Z"
+  },
+  "https://www.pace.edu/registrar/faq": {
+    "checked": "2026-12-12T19:47:20.532Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:20.532Z"
+  },
+  "https://www.pace.edu/registrar/transcripts-and-verification": {
+    "checked": "2026-12-12T19:47:20.860Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:20.860Z"
+  },
+  "https://www.parchment.com/students/order-status/": {
+    "checked": "2026-12-12T19:47:22.721Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:22.721Z"
+  },
+  "https://www.registrar.iastate.edu/ordering-transcripts": {
+    "checked": "2026-12-12T19:47:20.793Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:20.793Z"
+  },
+  "https://www.registrar.illinois.edu/academic-records/transcripts/": {
+    "checked": "2026-12-12T19:47:21.446Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:21.446Z"
+  },
+  "https://www.registrar.northwestern.edu/records/transcripts-verification/request-transcript.html": {
+    "checked": "2026-12-12T19:47:21.095Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:21.095Z"
+  },
+  "https://www.registrar.pitt.edu/transcripts-verification": {
+    "checked": "2026-12-12T19:47:21.411Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:21.411Z"
+  },
+  "https://www.registrar.psu.edu/transcripts/official-transcripts.cfm": {
+    "checked": "2026-12-12T19:47:21.444Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:21.444Z"
+  },
+  "https://www.registrar.vt.edu/academic-records/Transcript-Requests.html": {
+    "checked": "2026-12-12T19:47:21.610Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:21.610Z"
+  },
+  "https://www.rochester.edu/registrar/requests/transcripts.html": {
+    "checked": "2026-12-12T19:47:21.802Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:21.802Z"
+  },
+  "https://www.sdstate.edu/records-registration/official-transcript-request-instructions": {
+    "checked": "2026-12-12T19:47:22.551Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:22.551Z"
+  },
+  "https://www.smc.edu/admission-aid/student-records/transcripts/official-transcripts.php": {
+    "checked": "2026-12-12T19:47:22.079Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:22.079Z"
+  },
+  "https://www.stonybrook.edu/registrar/alumni/transcripts.html": {
+    "checked": "2026-12-12T19:47:22.080Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:22.080Z"
+  },
+  "https://www.tn.gov/thec/for-institutions/postsecondary-state-authorization/academic-transcripts.html": {
+    "checked": "2026-12-12T19:47:22.034Z",
+    "code": 403,
+    "status": "unknown",
+    "webReview": true
+  },
+  "https://www.tn.gov/thec/for-institutions/postsecondary-state-authorization/institution-closure-information/information-on-the-closing-of-itt-technical-institute.html": {
+    "checked": "2026-12-12T19:47:22.358Z",
+    "code": 403,
+    "status": "unknown"
+  },
+  "https://www.tulsacc.edu/support/resources/student-records/request-transcript": {
+    "checked": "2026-12-12T19:47:22.478Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:22.478Z"
+  },
+  "https://www.uaf.edu/reg/transcripts.php": {
+    "checked": "2026-12-12T19:47:23.268Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:23.268Z"
+  },
+  "https://www.uc.edu/about/registrar/transcripts-diplomas-verifications/transcript-ordering": {
+    "checked": "2026-12-12T19:47:22.589Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:22.589Z"
+  },
+  "https://www.udel.edu/academics/registrar/students/transcripts/": {
+    "checked": "2026-12-12T19:47:22.893Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:22.893Z"
+  },
+  "https://www.uidaho.edu/registrar/transcripts-grades": {
+    "checked": "2026-12-12T19:47:22.976Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:22.976Z"
+  },
+  "https://www.umassd.edu/registrar/transcripts/": {
+    "checked": "2026-12-12T19:47:22.998Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:22.998Z"
+  },
+  "https://www.umt.edu/registrar/transcripts/default.php": {
+    "checked": "2026-12-12T19:47:23.346Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:23.346Z"
+  },
+  "https://www.unh.edu/registrar/enrollment-records/transcripts": {
+    "checked": "2026-12-12T19:47:23.997Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:23.997Z"
+  },
+  "https://www.unr.edu/admissions/records/services/transcripts": {
+    "checked": "2026-12-12T19:47:23.758Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:23.758Z"
+  },
+  "https://www.uvm.edu/registrar/request-your-transcript": {
+    "checked": "2026-12-12T19:47:23.510Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:23.510Z"
+  },
+  "https://www.uwyo.edu/registrar/transcripts-enrollment-verification/transcripts.html": {
+    "checked": "2026-12-12T19:47:24.002Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:24.002Z"
+  },
+  "https://www.valenciacollege.edu/admissions/transcripts/requesting-official-transcripts.php": {
+    "checked": "2026-12-12T19:47:23.806Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:23.806Z"
+  },
+  "https://www.wellesley.edu/about-us/offices-departments/registrar/for-alums": {
+    "checked": "2026-12-12T19:47:23.853Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:23.853Z"
+  },
+  "https://www.wgu.edu/admissions/transfers/wgu-transcript-request.html": {
+    "checked": "2026-12-12T19:47:23.932Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:23.932Z"
+  },
+  "https://www.wpi.edu/offices/registrar/student-resources/transcripts": {
+    "checked": "2026-12-12T19:47:25.225Z",
+    "code": 200,
+    "status": "ok",
+    "lastSuccess": "2026-12-12T19:47:25.225Z"
+  }
+}

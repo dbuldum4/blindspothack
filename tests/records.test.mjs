@@ -1,0 +1,111 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {
+  search,
+  detect,
+  schools,
+  guide,
+  docs,
+  states,
+  relatedSchools,
+  operatingCount,
+} from '../src/records.ts'
+
+const find = (id) => schools.find((s) => s.id === id)
+test('Every school has a unique ID, source, covered state, and findable name', () => {
+  assert.equal(schools.length, new Set(schools.map((s) => s.id)).size)
+  for (const s of schools) {
+    assert.ok(search(s.name).includes(s))
+    assert.ok(states[s.state])
+    assert.equal(new URL(s.source).protocol, 'https:')
+    assert.ok(guide(s, s.campuses?.[0] || '', '', docs[0]).url)
+  }
+})
+test('Similar schools stay distinct and aliases work', () => {
+  assert.equal(search('Briarcliff College')[0].holder, 'Pace University')
+  assert.equal(search('Briarcliffe College')[0].holder, 'Parchment')
+  assert.equal(search('nyack')[0].id, 'alliance')
+  assert.equal(search('UArts')[0].id, 'uarts')
+  assert.equal(search('philadelpia')[0].id, 'uarts')
+  assert.equal(search('Not a known institution').length, 0)
+})
+test('ITT year and campus conditions, including missing and invalid years', () => {
+  const route = (year, state = 'Tennessee') => guide(find('itt'), state, year, docs[0])
+  assert.match(route('2000').title, /Commission/)
+  assert.equal(route('2001').title, 'Parchment')
+  assert.equal(route('2000', 'Massachusetts').title, 'Parchment')
+  assert.equal(route('2010', 'Other state').confirmed, false)
+  for (const y of ['', '0', '204', '2017', '-1', '200A']) assert.equal(route(y).confirmed, false)
+})
+test('Restrict records and locations to verified combinations', () => {
+  assert.equal(guide(find('uarts'), '', '2015', docs[0]).confirmed, true)
+  assert.equal(guide(find('uarts'), '', '2015', docs[4]).confirmed, false)
+  assert.equal(guide(find('saint-rose'), '', '2015', docs[1]).confirmed, true)
+  assert.equal(guide(find('briarcliffe'), 'Lynbrook', '2010', docs[0]).confirmed, false)
+  assert.equal(
+    guide(find('briarcliffe'), 'Bohemia (formerly Patchogue)', '2010', docs[0]).confirmed,
+    true,
+  )
+  assert.equal(guide(find('newenglandinstituteofart'), '', '1997', docs[0]).title, 'Parchment')
+  assert.match(guide(find('newenglandinstituteofart'), '', '1996', docs[0]).title, /Massachusetts/)
+})
+test('Scans recognize aliases and avoid guessing across years or unknown schools', () => {
+  const scan = detect('ITT Technical Institute\n Knoxville, Tennessee 2000')
+  assert.deepEqual([scan.school.id, scan.campus, scan.year], ['itt', 'Tennessee', '2000'])
+  assert.equal(detect('University of the Arts 1989-1999').year, '')
+  assert.equal(detect('2021 Nyack College').school.id, 'alliance')
+  assert.equal(detect('1999 Unknown School').school, undefined)
+})
+test('Campus aliases resolve when a document gives only the city', () => {
+  assert.equal(detect('ITT Technical Institute, Norwood').campus, 'Massachusetts')
+  assert.equal(detect('Briarcliffe College, Patchogue').campus, 'Bohemia (formerly Patchogue)')
+  assert.deepEqual(
+    search('Knoxville')
+      .slice(0, 2)
+      .map((s) => s.id),
+    ['us-utk', 'itt'],
+  )
+  assert.equal(detect('ITT Tech Massachusetts Tennessee').campus, '')
+})
+test('Operating listings cover all 50 states and DC and direct students to the college', () => {
+  const active = schools.filter((s) => s.change === 'Operating')
+  assert.equal(active.length, operatingCount)
+  assert.equal(Object.keys(states).length, 51)
+  assert.deepEqual(new Set(active.map((s) => s.state)), new Set(Object.keys(states)))
+  for (const s of active) {
+    assert.equal(s.end, undefined)
+    assert.equal(search(s.name)[0], s)
+    assert.equal(detect(s.name).school, s)
+    const route = guide(s, '', '', docs[0])
+    assert.equal(route.confirmed, true)
+    assert.equal(route.url, s.source)
+    assert.match(new URL(route.url).hostname, /\.edu$/)
+    for (const [doc, url] of [[docs[1], s.diploma], [docs[2], s.verification], [docs[3]], [docs[4]]]) {
+      const record = guide(s, '', '2020', doc)
+      assert.equal(record.confirmed, Boolean(url))
+      assert.equal(record.url, url || s.source)
+    }
+  }
+  assert.equal(guide(find('us-mit'), '', '2199', docs[0]).confirmed, false)
+})
+test('Separate the registrar’s own instructions from records it holds for another school', () => {
+  const current = find('us-moore')
+  const closed = find('uarts')
+  assert.deepEqual(relatedSchools(closed), [current])
+  assert.deepEqual(relatedSchools(current), [closed])
+  assert.notEqual(guide(current, '', '', docs[0]).url, guide(closed, '', '', docs[0]).url)
+  assert.equal(relatedSchools(find('us-pace')).length, 3)
+  const scan = detect(current.name + ' — ' + closed.name)
+  assert.equal(scan.school, undefined)
+  assert.deepEqual(scan.candidates, [current, closed])
+  assert.equal(detect('Andover School of Business').candidates.length, 2)
+})
+test('Operating aliases and overlapping names keep the right status', () => {
+  assert.equal(search('MIT')[0].change, 'Operating')
+  assert.equal(search('Hawaii at Manoa')[0].id, 'us-hawaii')
+  assert.equal(detect('NYU transcript 2021').school.id, 'us-nyu')
+  assert.equal(detect('Penn State').school.id, 'us-psu')
+  assert.equal(detect('Temple University').school.id, 'us-temple')
+  assert.equal(detect('Tennessee Temple University').school.id, 'temple')
+  assert.equal(detect('Tennessee Temple University and Temple University').school, undefined)
+})

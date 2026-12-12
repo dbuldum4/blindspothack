@@ -1,0 +1,19 @@
+# Artwork
+
+The built-in image generation tool produced both original illustrations. These are interpretive campus scenes. The school records and sources are independent of the art.
+
+## Campus engraving
+
+[public/campus.png](public/campus.png)
+
+An extraordinarily WIDE panoramic antique engraved American university campus landscape, aspect ratio 3:1 landscape, designed as a wide website background with giant empty negative space in the MIDDLE. Art only. Draw in very detailed finely hatched dark muted bottle-green and eucalyptus-green ink engravings on clean nearly white warm ivory paper. Vintage 1890s engraved academic bookplate, beautiful architecturally precise hand-drawn etching with subtle green ink washes. At the far LEFT edge a handsome neoclassical historic American college hall in 3/4 view with a columned portico, broad steps and tall cupola, finely detailed old trees and shrubs beside it, the building runs off left edge. At the extreme RIGHT edge an ivy-covered collegiate gothic stone academic hall with an elegant square crenellated clock tower, beautiful trees, runs off the right edge. Both buildings must be located only in the OUTER 22 percent on each side. They flank a very wide empty university quad. Short ink lines of grass and winding paths across the bottom 8%, distant faint low trees on a horizon near the very bottom. A few tiny flying birds, a hint of delicately etched wispy clouds off to the sides only. The middle 56% of the entire picture should be almost completely blank warm white paper sky, for future lettering. Green duotone print only. Asymmetrical but balanced. No text, no lettering, no logos, no border, no frame, no people, no figures, no other design elements, no photographic effects, no dark background, no distressed paper or stains. Full bleed to both sides.
+
+## School postcards
+
+[public/schools.png](public/schools.png)
+
+Create a square illustration sheet organized as EXACTLY THREE equally sized horizontal landscape illustrations stacked top to bottom, each panel is a 3:1 very wide panoramic banner. The TOP THIRD is one image, MIDDLE THIRD is another, BOTTOM THIRD is a third image. Each panel runs full width and fills exactly one third of the height, edge to edge with NO gaps, padding, frames, words, lettering, logos, or borders. Three richly drawn and atmospheric illustrations for a collection of vintage university postcards. Consistent distinctive 1930s travel poster screenprint aesthetic, elegant graphic shapes of light and shadow, fine grainy screenprint texture, sophisticated muted and varied but cohesive earthy colors, detailed and architecturally accurate. Bright inviting warm afternoon light. No figures, no signs or text at all. THREE DIFFERENT VIEWS AND COLOR PALETTES:
+TOP third: campus in downtown Philadelphia based on the University of the Arts Hamilton Hall, a white stone neoclassical facade with exactly six tall classical columns and triangular pediment, broad steps, flanked by brick city buildings and large sunlit leafy trees, late summer. A beautiful muted dusty teal sky and sage olive foliage, warm ivory stone with blue shadows.
+MIDDLE third: a 1980s American low two-story beige and red brick technical institute building with a flat rooftop, horizontal bands of dark blue rectangular windows, modernist glass entry, winding sidewalk, expansive landscaped lawns, foreground trees shadow framing the sides. Prominent warm russet burnt orange and golden yellow trees, a soft pale warm peach sky, in autumn.
+BOTTOM third: Tudor revival old American collegiate boarding school, a romantic large steep-roofed red brick and cream half timber and stone gabled mansion and chimneys on leafy rolling hills of upstate New York, with tall pines framing. Dusty blue sky with soft clouds, deep forest and cool blue-green foliage and sunlit brick.
+Fill ALL three banners, no blank space or dividing lines. No cars, NO PEOPLE. Square canvas, stacked horizontal strips.

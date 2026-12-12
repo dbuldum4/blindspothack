@@ -1,0 +1,1022 @@
+[
+  {
+    "id": "us-uaf",
+    "name": "University of Alaska Fairbanks",
+    "city": "Fairbanks",
+    "state": "AK",
+    "source": "https://www.uaf.edu/reg/transcripts.php",
+    "aliases": [
+      "UAF"
+    ]
+  },
+  {
+    "id": "us-ua",
+    "name": "University of Alabama",
+    "city": "Tuscaloosa",
+    "state": "AL",
+    "source": "https://registrar.ua.edu/student-services/transcripts/"
+  },
+  {
+    "id": "us-uark",
+    "name": "University of Arkansas",
+    "city": "Fayetteville",
+    "state": "AR",
+    "source": "https://registrar.uark.edu/student-records/transcript-request.php"
+  },
+  {
+    "id": "us-asu",
+    "name": "Arizona State University",
+    "city": "Tempe",
+    "state": "AZ",
+    "source": "https://registrar.asu.edu/transcripts",
+    "aliases": [
+      "ASU"
+    ]
+  },
+  {
+    "id": "us-smc",
+    "name": "Santa Monica College",
+    "city": "Santa Monica",
+    "state": "CA",
+    "source": "https://www.smc.edu/admission-aid/student-records/transcripts/official-transcripts.php"
+  },
+  {
+    "id": "us-stanford",
+    "name": "Stanford University",
+    "city": "Stanford",
+    "state": "CA",
+    "source": "https://studentservices.stanford.edu/my-academics/request-transcripts-certifications/transcripts/how-do-i-request-official-transcript"
+  },
+  {
+    "id": "us-berkeley",
+    "name": "University of California, Berkeley",
+    "city": "Berkeley",
+    "state": "CA",
+    "source": "https://registrar.berkeley.edu/academic-records/official-transcripts/",
+    "aliases": [
+      "UC Berkeley",
+      "Cal Berkeley"
+    ]
+  },
+  {
+    "id": "us-ucdavis",
+    "name": "University of California, Davis",
+    "city": "Davis",
+    "state": "CA",
+    "source": "https://registrar.ucdavis.edu/records/transcripts",
+    "aliases": [
+      "UC Davis"
+    ]
+  },
+  {
+    "id": "us-ucla",
+    "name": "University of California, Los Angeles",
+    "city": "Los Angeles",
+    "state": "CA",
+    "source": "https://registrar.ucla.edu/student-records/academic-transcript/order-an-academic-transcript",
+    "aliases": [
+      "UCLA"
+    ]
+  },
+  {
+    "id": "us-ucsd",
+    "name": "University of California, San Diego",
+    "city": "San Diego",
+    "state": "CA",
+    "source": "https://students.ucsd.edu/academics/exams-grades-transcripts/transcripts-verifications/ordering-instructions.html",
+    "aliases": [
+      "UC San Diego",
+      "UCSD"
+    ]
+  },
+  {
+    "id": "us-usc",
+    "name": "University of Southern California",
+    "city": "Los Angeles",
+    "state": "CA",
+    "source": "https://arr.usc.edu/transcripts-services/",
+    "aliases": [
+      "USC"
+    ],
+    "verification": "https://arr.usc.edu/verification/"
+  },
+  {
+    "id": "us-colorado",
+    "name": "University of Colorado Boulder",
+    "city": "Boulder",
+    "state": "CO",
+    "source": "https://www.colorado.edu/registrar/alumni/transcripts",
+    "aliases": [
+      "CU Boulder"
+    ]
+  },
+  {
+    "id": "us-uconn",
+    "name": "University of Connecticut",
+    "city": "Storrs",
+    "state": "CT",
+    "source": "https://registrar.uconn.edu/transcripts/",
+    "aliases": [
+      "UConn"
+    ]
+  },
+  {
+    "id": "us-yale",
+    "name": "Yale University",
+    "city": "New Haven",
+    "state": "CT",
+    "source": "https://registrar.yale.edu/student-records/transcripts"
+  },
+  {
+    "id": "us-gwu",
+    "name": "George Washington University",
+    "city": "Washington",
+    "state": "DC",
+    "source": "https://registrar.gwu.edu/transcripts",
+    "aliases": [
+      "GWU"
+    ]
+  },
+  {
+    "id": "us-georgetown",
+    "name": "Georgetown University",
+    "city": "Washington",
+    "state": "DC",
+    "source": "https://registrar.georgetown.edu/records/transcripts/"
+  },
+  {
+    "id": "us-howard",
+    "name": "Howard University",
+    "city": "Washington",
+    "state": "DC",
+    "source": "https://howard.edu/registrar/transcripts"
+  },
+  {
+    "id": "us-udel",
+    "name": "University of Delaware",
+    "city": "Newark",
+    "state": "DE",
+    "source": "https://www.udel.edu/academics/registrar/students/transcripts/"
+  },
+  {
+    "id": "us-ucf",
+    "name": "University of Central Florida",
+    "city": "Orlando",
+    "state": "FL",
+    "source": "https://registrar.ucf.edu/transcript-request/",
+    "aliases": [
+      "UCF"
+    ]
+  },
+  {
+    "id": "us-ufl",
+    "name": "University of Florida",
+    "city": "Gainesville",
+    "state": "FL",
+    "source": "https://registrar.ufl.edu/services/transcripts",
+    "aliases": [
+      "UF"
+    ]
+  },
+  {
+    "id": "us-valenciacollege",
+    "name": "Valencia College",
+    "city": "Orlando",
+    "state": "FL",
+    "source": "https://www.valenciacollege.edu/admissions/transcripts/requesting-official-transcripts.php"
+  },
+  {
+    "id": "us-emory",
+    "name": "Emory University",
+    "city": "Atlanta",
+    "state": "GA",
+    "source": "https://registrar.emory.edu/students/transcripts.html"
+  },
+  {
+    "id": "us-gatech",
+    "name": "Georgia Institute of Technology",
+    "city": "Atlanta",
+    "state": "GA",
+    "source": "https://registrar.gatech.edu/info/transcript-orders",
+    "aliases": [
+      "Georgia Tech"
+    ]
+  },
+  {
+    "id": "us-uga",
+    "name": "University of Georgia",
+    "city": "Athens",
+    "state": "GA",
+    "source": "https://reg.uga.edu/student-records/transcripts/",
+    "aliases": [
+      "UGA"
+    ]
+  },
+  {
+    "id": "us-hawaii",
+    "name": "University of Hawaiʻi at Mānoa",
+    "city": "Honolulu",
+    "state": "HI",
+    "source": "https://manoa.hawaii.edu/registrar/student-records/ordering-transcript/",
+    "aliases": [
+      "University of Hawaii at Manoa",
+      "UH Manoa"
+    ]
+  },
+  {
+    "id": "us-iastate",
+    "name": "Iowa State University",
+    "city": "Ames",
+    "state": "IA",
+    "source": "https://www.registrar.iastate.edu/ordering-transcripts"
+  },
+  {
+    "id": "us-uiowa",
+    "name": "University of Iowa",
+    "city": "Iowa City",
+    "state": "IA",
+    "source": "https://registrar.uiowa.edu/academic-records/transcripts"
+  },
+  {
+    "id": "us-uidaho",
+    "name": "University of Idaho",
+    "city": "Moscow",
+    "state": "ID",
+    "source": "https://www.uidaho.edu/registrar/transcripts-grades"
+  },
+  {
+    "id": "us-northwestern",
+    "name": "Northwestern University",
+    "city": "Evanston",
+    "state": "IL",
+    "source": "https://www.registrar.northwestern.edu/records/transcripts-verification/request-transcript.html"
+  },
+  {
+    "id": "us-uchicago",
+    "name": "University of Chicago",
+    "city": "Chicago",
+    "state": "IL",
+    "source": "https://registrar.uchicago.edu/records/transcripts/",
+    "aliases": [
+      "UChicago"
+    ]
+  },
+  {
+    "id": "us-illinois",
+    "name": "University of Illinois Urbana-Champaign",
+    "city": "Champaign",
+    "state": "IL",
+    "source": "https://www.registrar.illinois.edu/academic-records/transcripts/",
+    "aliases": [
+      "UIUC"
+    ]
+  },
+  {
+    "id": "us-iu",
+    "name": "Indiana University Bloomington",
+    "city": "Bloomington",
+    "state": "IN",
+    "source": "https://transcripts.iu.edu/how_to_order/index.html",
+    "aliases": [
+      "IU Bloomington"
+    ]
+  },
+  {
+    "id": "us-purdue",
+    "name": "Purdue University",
+    "city": "West Lafayette",
+    "state": "IN",
+    "source": "https://purdue.edu/registrar/records/transcripts/"
+  },
+  {
+    "id": "us-nd",
+    "name": "University of Notre Dame",
+    "city": "Notre Dame",
+    "state": "IN",
+    "source": "https://registrar.nd.edu/transcripts/"
+  },
+  {
+    "id": "us-ku",
+    "name": "University of Kansas",
+    "city": "Lawrence",
+    "state": "KS",
+    "source": "https://registrar.ku.edu/order-transcript",
+    "aliases": [
+      "KU"
+    ]
+  },
+  {
+    "id": "us-uky",
+    "name": "University of Kentucky",
+    "city": "Lexington",
+    "state": "KY",
+    "source": "https://registrar.uky.edu/transcripts"
+  },
+  {
+    "id": "us-lsu",
+    "name": "Louisiana State University",
+    "city": "Baton Rouge",
+    "state": "LA",
+    "source": "https://www.lsu.edu/registrar/student-services/transcript.php",
+    "aliases": [
+      "LSU"
+    ]
+  },
+  {
+    "id": "us-babson",
+    "name": "Babson College",
+    "city": "Wellesley",
+    "state": "MA",
+    "source": "https://www.babson.edu/registrar/requests/"
+  },
+  {
+    "id": "us-bc",
+    "name": "Boston College",
+    "city": "Chestnut Hill",
+    "state": "MA",
+    "source": "https://www.bc.edu/bc-web/offices/student-services/registrar/transcript-requests.html",
+    "aliases": [
+      "BC"
+    ]
+  },
+  {
+    "id": "us-bu",
+    "name": "Boston University",
+    "city": "Boston",
+    "state": "MA",
+    "source": "https://www.bu.edu/reg/academics/transcripts/",
+    "aliases": [
+      "BU"
+    ]
+  },
+  {
+    "id": "us-bhcc",
+    "name": "Bunker Hill Community College",
+    "city": "Boston",
+    "state": "MA",
+    "source": "https://www.bhcc.edu/studentcentral/academicrecords/academictranscript/",
+    "aliases": [
+      "BHCC"
+    ]
+  },
+  {
+    "id": "us-harvard",
+    "name": "Harvard University",
+    "city": "Cambridge",
+    "state": "MA",
+    "source": "https://registrar.fas.harvard.edu/transcripts",
+    "aliases": [
+      "Harvard College",
+      "Harvard Griffin GSAS"
+    ],
+    "note": "This page covers Harvard College and Harvard Griffin GSAS. Use its school directory for other Harvard programs.",
+    "diploma": "https://registrar.fas.harvard.edu/diplomas",
+    "verification": "https://registrar.fas.harvard.edu/degree-enrollment-verification"
+  },
+  {
+    "id": "us-lasell",
+    "name": "Lasell University",
+    "city": "Newton",
+    "state": "MA",
+    "source": "https://www.lasell.edu/academics/registrar.html"
+  },
+  {
+    "id": "us-mit",
+    "name": "Massachusetts Institute of Technology",
+    "city": "Cambridge",
+    "state": "MA",
+    "source": "https://registrar.mit.edu/transcripts-records/transcripts-certifications-letters/transcripts/ordering-transcripts",
+    "aliases": [
+      "MIT"
+    ],
+    "diploma": "https://registrar.mit.edu/transcripts-records/diplomas/replacement-diplomas",
+    "verification": "https://registrar.mit.edu/transcripts-records/transcripts-certifications-letters"
+  },
+  {
+    "id": "us-northeastern",
+    "name": "Northeastern University",
+    "city": "Boston",
+    "state": "MA",
+    "source": "https://registrar.northeastern.edu/article/transcript-requests/",
+    "aliases": [
+      "NEU"
+    ]
+  },
+  {
+    "id": "us-tufts",
+    "name": "Tufts University",
+    "city": "Medford",
+    "state": "MA",
+    "source": "https://students.tufts.edu/registrar/make-request/transcriptsdiplomas",
+    "note": "These instructions cover Arts, Sciences and Engineering. For another Tufts program, check with your school’s registrar."
+  },
+  {
+    "id": "us-umassd",
+    "name": "University of Massachusetts Dartmouth",
+    "city": "Dartmouth",
+    "state": "MA",
+    "source": "https://www.umassd.edu/registrar/transcripts/",
+    "aliases": [
+      "UMass Dartmouth"
+    ]
+  },
+  {
+    "id": "us-wellesley",
+    "name": "Wellesley College",
+    "city": "Wellesley",
+    "state": "MA",
+    "source": "https://www.wellesley.edu/about-us/offices-departments/registrar/for-alums"
+  },
+  {
+    "id": "us-wpi",
+    "name": "Worcester Polytechnic Institute",
+    "city": "Worcester",
+    "state": "MA",
+    "source": "https://www.wpi.edu/offices/registrar/student-resources/transcripts",
+    "aliases": [
+      "WPI"
+    ]
+  },
+  {
+    "id": "us-jhu",
+    "name": "Johns Hopkins University",
+    "city": "Baltimore",
+    "state": "MD",
+    "source": "https://studentaffairs.jhu.edu/registrar/students/transcripts/",
+    "aliases": [
+      "JHU"
+    ],
+    "note": "Use this page for records from Arts, Sciences, and Engineering. For other programs, check with the registrar for your division."
+  },
+  {
+    "id": "us-umd",
+    "name": "University of Maryland, College Park",
+    "city": "College Park",
+    "state": "MD",
+    "source": "https://registrar.umd.edu/grades-records/transcripts",
+    "aliases": [
+      "UMD"
+    ]
+  },
+  {
+    "id": "us-umaine",
+    "name": "University of Maine",
+    "city": "Orono",
+    "state": "ME",
+    "source": "https://studentrecords.umaine.edu/transcripts/",
+    "aliases": [
+      "UMaine"
+    ]
+  },
+  {
+    "id": "us-msu",
+    "name": "Michigan State University",
+    "city": "East Lansing",
+    "state": "MI",
+    "source": "https://reg.msu.edu/Transcripts/Transcript.aspx?FormType=MailIn",
+    "aliases": [
+      "MSU"
+    ]
+  },
+  {
+    "id": "us-umich",
+    "name": "University of Michigan, Ann Arbor",
+    "city": "Ann Arbor",
+    "state": "MI",
+    "source": "https://ro.umich.edu/student-records/transcripts",
+    "aliases": [
+      "UMich"
+    ]
+  },
+  {
+    "id": "us-umn",
+    "name": "University of Minnesota Twin Cities",
+    "city": "Minneapolis",
+    "state": "MN",
+    "source": "https://onestop.umn.edu/academics/transcripts-and-grades/transcripts",
+    "aliases": [
+      "UMN"
+    ]
+  },
+  {
+    "id": "us-missouri",
+    "name": "University of Missouri",
+    "city": "Columbia",
+    "state": "MO",
+    "source": "https://registrar.missouri.edu/transcripts-certifications/",
+    "aliases": [
+      "Mizzou"
+    ]
+  },
+  {
+    "id": "us-olemiss",
+    "name": "University of Mississippi",
+    "city": "Oxford",
+    "state": "MS",
+    "source": "https://olemiss.edu/registrar/transcripts/",
+    "aliases": [
+      "Ole Miss"
+    ]
+  },
+  {
+    "id": "us-umt",
+    "name": "University of Montana",
+    "city": "Missoula",
+    "state": "MT",
+    "source": "https://www.umt.edu/registrar/transcripts/default.php"
+  },
+  {
+    "id": "us-duke",
+    "name": "Duke University",
+    "city": "Durham",
+    "state": "NC",
+    "source": "https://registrar.duke.edu/student-records/transcripts-verifications/"
+  },
+  {
+    "id": "us-uncg",
+    "name": "University of North Carolina at Greensboro",
+    "city": "Greensboro",
+    "state": "NC",
+    "source": "https://spartancentral.uncg.edu/student-records/transcripts/",
+    "aliases": [
+      "UNC Greensboro",
+      "UNCG"
+    ]
+  },
+  {
+    "id": "us-und",
+    "name": "University of North Dakota",
+    "city": "Grand Forks",
+    "state": "ND",
+    "source": "https://und.edu/academics/registrar/transcript-request.html",
+    "aliases": [
+      "UND"
+    ]
+  },
+  {
+    "id": "us-unl",
+    "name": "University of Nebraska–Lincoln",
+    "city": "Lincoln",
+    "state": "NE",
+    "source": "https://registrar.unl.edu/student-resources/transcripts/former-students/",
+    "aliases": [
+      "UNL"
+    ]
+  },
+  {
+    "id": "us-snhu",
+    "name": "Southern New Hampshire University",
+    "city": "Manchester",
+    "state": "NH",
+    "source": "https://alumni.snhu.edu/alumni-resources/order-transcripts",
+    "aliases": [
+      "SNHU"
+    ]
+  },
+  {
+    "id": "us-unh",
+    "name": "University of New Hampshire",
+    "city": "Durham",
+    "state": "NH",
+    "source": "https://www.unh.edu/registrar/enrollment-records/transcripts",
+    "aliases": [
+      "UNH"
+    ]
+  },
+  {
+    "id": "us-princeton",
+    "name": "Princeton University",
+    "city": "Princeton",
+    "state": "NJ",
+    "source": "https://registrar.princeton.edu/student-and-alumni-services/transcript-and-verification-services"
+  },
+  {
+    "id": "us-rutgers",
+    "name": "Rutgers University",
+    "city": "New Brunswick",
+    "state": "NJ",
+    "source": "https://transcripts.rutgers.edu/transcripts/",
+    "aliases": [
+      "Rutgers New Brunswick"
+    ]
+  },
+  {
+    "id": "us-nmsu",
+    "name": "New Mexico State University",
+    "city": "Las Cruces",
+    "state": "NM",
+    "source": "https://records.nmsu.edu/forms/transcripts.html",
+    "aliases": [
+      "NMSU"
+    ],
+    "diploma": "https://records.nmsu.edu/forms/online-services.html"
+  },
+  {
+    "id": "us-unr",
+    "name": "University of Nevada, Reno",
+    "city": "Reno",
+    "state": "NV",
+    "source": "https://www.unr.edu/admissions/records/services/transcripts",
+    "aliases": [
+      "UNR"
+    ]
+  },
+  {
+    "id": "us-cuny",
+    "name": "Baruch College",
+    "city": "New York",
+    "state": "NY",
+    "source": "https://enrollmentmanagement.baruch.cuny.edu/registrar/transcript-request/",
+    "aliases": [
+      "CUNY Baruch"
+    ]
+  },
+  {
+    "id": "us-bmcc-cuny",
+    "name": "Borough of Manhattan Community College",
+    "city": "New York",
+    "state": "NY",
+    "source": "https://www.bmcc.cuny.edu/registrar/student-resources-forms/transcripts/",
+    "aliases": [
+      "BMCC",
+      "CUNY BMCC"
+    ]
+  },
+  {
+    "id": "us-columbia",
+    "name": "Columbia University",
+    "city": "New York",
+    "state": "NY",
+    "source": "https://registrar.columbia.edu/content/transcripts"
+  },
+  {
+    "id": "us-cornell",
+    "name": "Cornell University",
+    "city": "Ithaca",
+    "state": "NY",
+    "source": "https://registrar.cornell.edu/students/transcripts/ordering-official-transcript"
+  },
+  {
+    "id": "us-houghton",
+    "name": "Houghton University",
+    "city": "Houghton",
+    "state": "NY",
+    "source": "https://www.houghton.edu/current-students/registrar/transcripts/",
+    "note": "Use the Houghton student instructions. For Alliance University or Nyack College, open the separate listing below."
+  },
+  {
+    "id": "us-nyu",
+    "name": "New York University",
+    "city": "New York",
+    "state": "NY",
+    "source": "https://bulletins.nyu.edu/nyu/student-services/transcripts/",
+    "aliases": [
+      "NYU"
+    ],
+    "note": "Use Albert or the National Student Clearinghouse for NYU transcripts. Students of the Grossman Schools of Medicine should contact their school’s records office directly."
+  },
+  {
+    "id": "us-pace",
+    "name": "Pace University",
+    "city": "New York",
+    "state": "NY",
+    "source": "https://www.pace.edu/registrar/transcripts-and-verification",
+    "note": "Pace students and alumni can order official transcripts through the National Student Clearinghouse. If you studied at a different college whose records Pace holds, select that school below."
+  },
+  {
+    "id": "us-stonybrook",
+    "name": "Stony Brook University",
+    "city": "Stony Brook",
+    "state": "NY",
+    "source": "https://www.stonybrook.edu/registrar/alumni/transcripts.html",
+    "aliases": [
+      "SUNY Stony Brook"
+    ]
+  },
+  {
+    "id": "us-syracuse",
+    "name": "Syracuse University",
+    "city": "Syracuse",
+    "state": "NY",
+    "source": "https://registrar.syr.edu/students/transcripts/"
+  },
+  {
+    "id": "us-albany",
+    "name": "University at Albany",
+    "city": "Albany",
+    "state": "NY",
+    "source": "https://www.albany.edu/registrar/students/transcripts",
+    "aliases": [
+      "SUNY Albany",
+      "UAlbany"
+    ]
+  },
+  {
+    "id": "us-rochester",
+    "name": "University of Rochester",
+    "city": "Rochester",
+    "state": "NY",
+    "source": "https://www.rochester.edu/registrar/requests/transcripts.html"
+  },
+  {
+    "id": "us-osu",
+    "name": "Ohio State University",
+    "city": "Columbus",
+    "state": "OH",
+    "source": "https://registrar.osu.edu/student-hub/transcripts-and-verifications/transcript-ordering-non-law/",
+    "aliases": [
+      "The Ohio State University",
+      "OSU"
+    ]
+  },
+  {
+    "id": "us-uc",
+    "name": "University of Cincinnati",
+    "city": "Cincinnati",
+    "state": "OH",
+    "source": "https://www.uc.edu/about/registrar/transcripts-diplomas-verifications/transcript-ordering"
+  },
+  {
+    "id": "us-tulsacc",
+    "name": "Tulsa Community College",
+    "city": "Tulsa",
+    "state": "OK",
+    "source": "https://www.tulsacc.edu/support/resources/student-records/request-transcript"
+  },
+  {
+    "id": "us-ou",
+    "name": "University of Oklahoma",
+    "city": "Norman",
+    "state": "OK",
+    "source": "https://www.ou.edu/registrar/academic-records/transcripts"
+  },
+  {
+    "id": "us-uoregon",
+    "name": "University of Oregon",
+    "city": "Eugene",
+    "state": "OR",
+    "source": "https://registrar.uoregon.edu/transcripts"
+  },
+  {
+    "id": "us-cmu",
+    "name": "Carnegie Mellon University",
+    "city": "Pittsburgh",
+    "state": "PA",
+    "source": "https://www.cmu.edu/hub/registrar/student-records/transcripts/",
+    "aliases": [
+      "CMU"
+    ]
+  },
+  {
+    "id": "us-ccp",
+    "name": "Community College of Philadelphia",
+    "city": "Philadelphia",
+    "state": "PA",
+    "source": "https://www.ccp.edu/student-services/academic-support-services/transcripts",
+    "aliases": [
+      "CCP"
+    ]
+  },
+  {
+    "id": "us-drexel",
+    "name": "Drexel University",
+    "city": "Philadelphia",
+    "state": "PA",
+    "source": "https://drexel.edu/registrar/records-calendars/transcripts"
+  },
+  {
+    "id": "us-moore",
+    "name": "Moore College of Art & Design",
+    "city": "Philadelphia",
+    "state": "PA",
+    "source": "https://moore.edu/alumni/how-to-stay-connected/",
+    "aliases": [
+      "Moore College of Art and Design"
+    ],
+    "note": "Use the transcript order link on Moore’s alumni page if you studied at Moore. For University of the Arts records, open the separate UArts listing below."
+  },
+  {
+    "id": "us-psu",
+    "name": "Pennsylvania State University",
+    "city": "University Park",
+    "state": "PA",
+    "source": "https://www.registrar.psu.edu/transcripts/official-transcripts.cfm",
+    "aliases": [
+      "Penn State",
+      "PSU"
+    ]
+  },
+  {
+    "id": "us-temple",
+    "name": "Temple University",
+    "city": "Philadelphia",
+    "state": "PA",
+    "source": "https://registrar.temple.edu/transcripts"
+  },
+  {
+    "id": "us-upenn",
+    "name": "University of Pennsylvania",
+    "city": "Philadelphia",
+    "state": "PA",
+    "source": "https://srfs.upenn.edu/student-records/transcripts",
+    "aliases": [
+      "UPenn",
+      "Penn"
+    ],
+    "diploma": "https://srfs.upenn.edu/student-records/degrees-diplomas-and-graduation/diplomas"
+  },
+  {
+    "id": "us-pitt",
+    "name": "University of Pittsburgh",
+    "city": "Pittsburgh",
+    "state": "PA",
+    "source": "https://www.registrar.pitt.edu/transcripts-verification",
+    "aliases": [
+      "Pitt"
+    ]
+  },
+  {
+    "id": "us-brown",
+    "name": "Brown University",
+    "city": "Providence",
+    "state": "RI",
+    "source": "https://registrar.brown.edu/students/academic-records/transcript-requests/ordering-options"
+  },
+  {
+    "id": "us-sc",
+    "name": "University of South Carolina",
+    "city": "Columbia",
+    "state": "SC",
+    "source": "https://sc.edu/about/offices_and_divisions/registrar/transcripts_and_records/transcripts/"
+  },
+  {
+    "id": "us-sdstate",
+    "name": "South Dakota State University",
+    "city": "Brookings",
+    "state": "SD",
+    "source": "https://www.sdstate.edu/records-registration/official-transcript-request-instructions"
+  },
+  {
+    "id": "us-mtsu",
+    "name": "Middle Tennessee State University",
+    "city": "Murfreesboro",
+    "state": "TN",
+    "source": "https://www.mtsu.edu/records/",
+    "aliases": [
+      "MTSU"
+    ]
+  },
+  {
+    "id": "us-nscc",
+    "name": "Nashville State Community College",
+    "city": "Nashville",
+    "state": "TN",
+    "source": "https://www.nscc.edu/current-students/student-records-and-forms.php",
+    "aliases": [
+      "NSCC"
+    ]
+  },
+  {
+    "id": "us-memphis",
+    "name": "University of Memphis",
+    "city": "Memphis",
+    "state": "TN",
+    "source": "https://www.memphis.edu/registrar/students/records/transcript-official.php"
+  },
+  {
+    "id": "us-utk",
+    "name": "University of Tennessee, Knoxville",
+    "city": "Knoxville",
+    "state": "TN",
+    "source": "https://onestop.utk.edu/registration-records/transcripts-academic-history/",
+    "aliases": [
+      "UT Knoxville",
+      "UTK"
+    ],
+    "verification": "https://onestop.utk.edu/registration-records/enrollment-verification/"
+  },
+  {
+    "id": "us-vanderbilt",
+    "name": "Vanderbilt University",
+    "city": "Nashville",
+    "state": "TN",
+    "source": "https://registrar.vanderbilt.edu/transcripts/",
+    "verification": "https://registrar.vanderbilt.edu/international/certifications-and-verifications/"
+  },
+  {
+    "id": "us-austincc",
+    "name": "Austin Community College",
+    "city": "Austin",
+    "state": "TX",
+    "source": "https://offices.austincc.edu/alumni/acc-alumni-network-order-a-transcript/"
+  },
+  {
+    "id": "us-rice",
+    "name": "Rice University",
+    "city": "Houston",
+    "state": "TX",
+    "source": "https://registrar.rice.edu/students/transcripts"
+  },
+  {
+    "id": "us-utexas",
+    "name": "University of Texas at Austin",
+    "city": "Austin",
+    "state": "TX",
+    "source": "https://onestop.utexas.edu/student-records/transcripts-other-records/official-transcripts/how-to-order/",
+    "aliases": [
+      "UT Austin",
+      "The University of Texas at Austin"
+    ]
+  },
+  {
+    "id": "us-utah",
+    "name": "University of Utah",
+    "city": "Salt Lake City",
+    "state": "UT",
+    "source": "https://registrar.utah.edu/transcripts/order-transcript.php"
+  },
+  {
+    "id": "us-wgu",
+    "name": "Western Governors University",
+    "city": "Salt Lake City",
+    "state": "UT",
+    "source": "https://www.wgu.edu/admissions/transfers/wgu-transcript-request.html",
+    "aliases": [
+      "WGU"
+    ]
+  },
+  {
+    "id": "us-liberty",
+    "name": "Liberty University",
+    "city": "Lynchburg",
+    "state": "VA",
+    "source": "https://www.liberty.edu/registrar/transcript-request/"
+  },
+  {
+    "id": "us-virginia",
+    "name": "University of Virginia",
+    "city": "Charlottesville",
+    "state": "VA",
+    "source": "https://registrar.virginia.edu/transcript",
+    "aliases": [
+      "UVA"
+    ]
+  },
+  {
+    "id": "us-vt",
+    "name": "Virginia Tech",
+    "city": "Blacksburg",
+    "state": "VA",
+    "source": "https://www.registrar.vt.edu/academic-records/Transcript-Requests.html",
+    "aliases": [
+      "Virginia Polytechnic Institute and State University"
+    ]
+  },
+  {
+    "id": "us-uvm",
+    "name": "University of Vermont",
+    "city": "Burlington",
+    "state": "VT",
+    "source": "https://www.uvm.edu/registrar/request-your-transcript",
+    "aliases": [
+      "UVM"
+    ]
+  },
+  {
+    "id": "us-washington",
+    "name": "University of Washington",
+    "city": "Seattle",
+    "state": "WA",
+    "source": "https://registrar.washington.edu/transcripts/",
+    "aliases": [
+      "UW Seattle"
+    ]
+  },
+  {
+    "id": "us-wisc",
+    "name": "University of Wisconsin–Madison",
+    "city": "Madison",
+    "state": "WI",
+    "source": "https://registrar.wisc.edu/transcript/",
+    "aliases": [
+      "UW Madison"
+    ]
+  },
+  {
+    "id": "us-wvu",
+    "name": "West Virginia University",
+    "city": "Morgantown",
+    "state": "WV",
+    "source": "https://registrar.wvu.edu/academic-records/request-transcript",
+    "aliases": [
+      "WVU"
+    ]
+  },
+  {
+    "id": "us-uwyo",
+    "name": "University of Wyoming",
+    "city": "Laramie",
+    "state": "WY",
+    "source": "https://www.uwyo.edu/registrar/transcripts-enrollment-verification/transcripts.html"
+  }
+]
