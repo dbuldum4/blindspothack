@@ -101,7 +101,7 @@ function Mark({ s, b, label = false }: { s: School; b: Bookmarks; label?: boolea
 function Logo() {
   return (
     <a href={baseLink} className="logo">
-      <img src="/mark.svg" alt="" />
+      <img src={import.meta.env.BASE_URL + 'mark.svg'} alt="" />
       Last Registrar
     </a>
   )

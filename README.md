@@ -2,6 +2,8 @@
 
 # Last Registrar
 
+[Open Last Registrar](https://denizbuldum.org/blindspothack/)
+
 An independent guide to finding academic records after a college closes, changes names, or merges. The directory also helps students at operating colleges find their registrar’s instructions. There are 6,660 searchable listings across the 50 states and DC.
 
 - 110 historical listings from Massachusetts, New York, Pennsylvania, and Tennessee.
@@ -19,7 +21,11 @@ npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite. Run `npm test` for the directory and routing checks, `npm run build` for type checking and a static production build, and `npm run preview` to serve it locally. Serve the build from the root of its origin. No API key is needed.
+Open the local URL printed by Vite. Run `npm test` for the directory and routing checks, `npm run build` for type checking and a static production build, and `npm run preview` to serve it locally. No API key is needed.
+
+## GitHub Pages
+
+Pushes to `main` run the [Pages workflow](.github/workflows/pages.yml). It tests the app, builds with the project path supplied by GitHub Pages and publishes only `dist/`. To reproduce the current hosting path locally, run `npm run build -- --base /blindspothack/` followed by `npm run preview -- --base /blindspothack/`.
 
 ## One-minute demo
 
