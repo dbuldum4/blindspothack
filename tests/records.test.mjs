@@ -67,6 +67,19 @@ test('Restrict records and locations to verified combinations', () => {
   )
   assert.equal(guide(find('newenglandinstituteofart'), '', '1997', docs[0]).title, 'Parchment')
   assert.match(guide(find('newenglandinstituteofart'), '', '1996', docs[0]).title, /Massachusetts/)
+  const vesper = find('vesper')
+  for (const doc of docs) {
+    const r = guide(vesper, '', '1980', doc)
+    assert.equal(r.confirmed, false)
+    assert.match(r.title, /not available/i)
+    assert.match(r.text, /destroyed/i)
+    assert.equal(r.url, vesper.source)
+  }
+  assert.equal(find('wang').end, 1988)
+  assert.equal(find('portia').change, 'Renamed')
+  assert.equal(find('bennett').city, 'Millbrook')
+  assert.equal(find('episcopaldivinity').holder, 'Episcopal Divinity School')
+  assert.equal(guide(find('episcopaldivinity'), '', '2010', docs[0]).url, 'https://eds.edu/about/alums')
 })
 test('Scans recognize aliases and avoid guessing across years or unknown schools', () => {
   const scan = detect('ITT Technical Institute\n Knoxville, Tennessee 2000')

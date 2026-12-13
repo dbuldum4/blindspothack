@@ -135,7 +135,13 @@ export function RecordPath({ s, doc, campus, year }: Selection) {
           <Arrow text={result.confirmed ? doc + ' requests' : 'Next step'} />
           <div className="receiver">
             {result.title}
-            <small>{result.confirmed ? 'Records contact' : 'Check details before ordering'}</small>
+            <small>
+              {result.confirmed
+                ? 'Records contact'
+                : s.unavailable
+                  ? 'Official state notice'
+                  : 'Check details before ordering'}
+            </small>
           </div>
         </div>
       )}

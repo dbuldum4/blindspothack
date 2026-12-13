@@ -80,6 +80,10 @@ const warnings: Record<string, [string, string]> = {
     'Confirma las instrucciones de tu estado',
     'Busca ITT Technical Institute en Parchment y comprueba los estados y años incluidos.',
   ],
+  'Records not available': [
+    'Registros no disponibles',
+    'El listado estatal oficial indica que los registros de esta institución fueron destruidos y no están disponibles.',
+  ],
 }
 const pace =
   'Pace utiliza National Student Clearinghouse. Si no encuentras un registro antiguo, consulta las preguntas frecuentes del registro.'
@@ -98,6 +102,10 @@ const notes: Record<string, string> = {
   cazenovia:
     'Busca Cazenovia College en el directorio estatal y sigue el enlace a la oficina de registro de Le Moyne.',
   asa: 'Solo para campus de Nueva York. Para Florida, usa el enlace de Florida en el directorio estatal.',
+  episcopaldivinity:
+    'Episcopal Divinity School gestiona a través de Parchment los historiales de Cambridge anteriores a 2017 (el listado estatal más antiguo todavía menciona a Union Theological Seminary). Para EDS at Union (2017–2023), solicítalos a Union Theological Seminary.',
+  vesper:
+    'Massachusetts informa que todos los registros de Vesper George School of Art fueron destruidos. Consulta el listado estatal oficial para el contacto de Lesley University si necesitas confirmación.',
   andoverjr: bay,
   baystatejr: bay,
   baystate: bay,
@@ -129,6 +137,11 @@ export function spanishGuide(s: School, doc: Doc, r: Guidance): Guidance {
     action: r.confirmed ? 'Ver instrucciones' : 'Consultar fuente oficial',
   })
   if (!r.confirmed) {
+    if (r.title === 'Records not available')
+      return translated(
+        'Registros no disponibles',
+        notes[s.id] || warnings['Records not available'][1],
+      )
     if (r.title === 'Check your school or year') {
       const closed = r.text.match(/\b\d{4}\b/)?.[0]
       return translated(

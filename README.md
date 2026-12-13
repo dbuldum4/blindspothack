@@ -35,7 +35,7 @@ Open the local URL printed by Vite. Run `npm test` for the directory and routing
 - Open `#/paths?id=alliance` for the Nyack College name history and Houghton University handoff. Try Pace University to compare the individual schools it serves.
 - Look up TCU. College Navigator provides a starting point when registrar instructions are unconfirmed. Federal records of closed schools link to [state contacts](https://www.ed.gov/about/contact-us/state-contacts) following [Department of Education guidance](https://www.ed.gov/about/contact-us/faqs).
 - Choose **Español** on a school page to switch the request form, guidance, draft and text download to Spanish. Navigation, history and source information are in English. The **Print** button also supports saving as PDF through the browser.
-- Open `#/links` for a dated snapshot of 229 curated links. The status reflects the original response, with separate web review notes where available. Blocked requests, timeouts, redirects and pages requiring review are distinct from missing pages. HTTP success does not establish record availability. There is no local crawler, background check or automatic refresh.
+- Open `#/links` for a dated snapshot of 230 curated links. The status reflects the original response, with separate web review notes where available. Blocked requests, timeouts, redirects and pages requiring review are distinct from missing pages. HTTP success does not establish record availability. There is no local crawler, background check or automatic refresh.
 - **Report a problem** and **Suggest a missing school** generate local text files. There is no submission backend.
 
 ## Federal data

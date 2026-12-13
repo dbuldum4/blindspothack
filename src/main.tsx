@@ -628,7 +628,13 @@ Thank you,
                 ) : (
                   <>
                     <Info size={17} />
-                    {es ? 'Faltan datos' : 'More information needed'}
+                    {s.unavailable && route.title === 'Records not available'
+                      ? es
+                        ? 'Aviso oficial'
+                        : 'Official notice'
+                      : es
+                        ? 'Faltan datos'
+                        : 'More information needed'}
                   </>
                 )}
               </div>

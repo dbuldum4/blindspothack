@@ -353,7 +353,9 @@
     "name": "Episcopal Divinity School",
     "city": "Cambridge",
     "change": "Closed",
-    "holder": "Union Theological Seminary",
+    "holder": "Episcopal Divinity School",
+    "action": "https://eds.edu/about/alums",
+    "note": "Episcopal Divinity School handles pre-2017 Cambridge transcripts through Parchment (Massachusetts’s older listing still names Union Theological Seminary). For EDS at Union (2017–2023), request transcripts from Union Theological Seminary.",
     "end": 2017
   },
   {
@@ -714,7 +716,7 @@
     "file": "portia.html",
     "name": "Portia Law School",
     "city": "Boston",
-    "change": "Closed",
+    "change": "Renamed",
     "holder": "New England Law",
     "end": 1969
   },
@@ -807,7 +809,9 @@
     "name": "Vesper George School of Art",
     "city": "Boston",
     "change": "Closed",
-    "holder": "Lesley University",
+    "holder": "",
+    "unavailable": true,
+    "note": "Massachusetts reports that all records for Vesper George School of Art have been destroyed. Check the official state listing for the Lesley University registrar contact if you need confirmation.",
     "end": 1983
   },
   {
@@ -816,7 +820,7 @@
     "city": "Tyngsboro",
     "change": "Merged",
     "holder": "Boston University",
-    "end": 1971
+    "end": 1988
   },
   {
     "file": "wellesley.html",

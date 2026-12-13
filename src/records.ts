@@ -31,6 +31,7 @@ export type School = {
   verification?: string
   action?: string
   note?: string
+  unavailable?: boolean
   campuses?: string[]
   history?: [string, string][]
 }
@@ -196,7 +197,7 @@ export const schools: School[] = [
   {
     id: 'bennett',
     name: 'Bennett College',
-    city: 'New York',
+    city: 'Millbrook',
     state: 'NY',
     change: 'Closed',
     end: 1977,
@@ -291,10 +292,13 @@ export const schools: School[] = [
 
 // A current registrar may also handle records under another institution’s name.
 export function relatedSchools(s: School) {
+  if (s.unavailable) return []
   return schools.filter((other) =>
-    s.change === 'Operating'
-      ? other.change !== 'Operating' && other.holder === s.name
-      : other.change === 'Operating' && s.holder === other.name,
+    other.unavailable
+      ? false
+      : s.change === 'Operating'
+        ? other.change !== 'Operating' && other.holder === s.name
+        : other.change === 'Operating' && s.holder === other.name,
   )
 }
 
@@ -529,6 +533,13 @@ export function guide(s: School, campus: string, year: string, doc: Doc): Guidan
       action: s.end ? 'Find state contacts' : 'Open federal listing',
     }
   }
+  if (s.unavailable)
+    return unsure(
+      'Records not available',
+      s.note ||
+        'The official state listing reports that records for this school have been destroyed and are not available.',
+      s.source,
+    )
   if (s.id === 'uarts' && doc !== docs[0])
     return unsure(
       'Moore holds transcripts only',
