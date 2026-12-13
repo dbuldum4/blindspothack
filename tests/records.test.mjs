@@ -70,6 +70,7 @@ test('ITT year and campus conditions, including missing and invalid years', () =
   assert.equal(campusSource(itt, 'Other state'), parchment)
   assert.equal(campusSource(itt, 'Tennessee'), ittTN)
   assert.equal(campusEnd(find('briarcliffe'), 'Lynbrook'), 1998)
+  assert.equal(detect('Briarcliffe College, Lynbrook, New York, 2004').year, '2004')
   assert.equal(campusEnd(find('briarcliffe'), 'Bethpage'), 2018)
 })
 test('Restrict records and locations to verified combinations', () => {

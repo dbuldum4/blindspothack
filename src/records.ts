@@ -655,9 +655,11 @@ function isStreetNumber(afterLine: string) {
   return true
 }
 
-function extractYear(text: string, s: School | undefined, campus: string) {
+function extractYear(text: string, s: School | undefined) {
   const currentYear = new Date().getFullYear()
-  const closedEnd = s && s.change === 'Closed' ? campusEnd(s, campus) : undefined
+  // Cap at the school's closure year, not a single campus's, so a late year on an
+  // early-closing campus still reaches guide() and shows its closure warning.
+  const closedEnd = s && s.change === 'Closed' ? s.end : undefined
   const maxYear = closedEnd ? Math.min(currentYear, closedEnd) : currentYear
   const valid: { year: string; preferred: boolean }[] = []
 
@@ -737,7 +739,7 @@ export function detect(text: string) {
   const candidates = [...found]
   const s = candidates.length === 1 ? candidates[0] : undefined
   const campus = s ? matchCampus(s, text) : ''
-  const year = extractYear(text, s, campus)
+  const year = extractYear(text, s)
   return { school: s, candidates, year, campus }
 }
 
