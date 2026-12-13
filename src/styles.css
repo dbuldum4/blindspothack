@@ -957,8 +957,9 @@ dialog:has(.scanDone) .dialogbody {
 }
 .scanDone .scanRow {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 128px;
+  grid-template-columns: minmax(0, 1fr) 132px;
   gap: 10px;
+  align-items: end;
 }
 .scanDone .tools {
   position: sticky;
@@ -1279,7 +1280,7 @@ dialog:has(.scanDone) .dialogbody {
     margin: 6px auto;
   }
   .scanDone .scanRow {
-    grid-template-columns: minmax(0, 1fr) 114px;
+    grid-template-columns: minmax(0, 1fr) 126px;
   }
   .tools .primary {
     width: 100%;
