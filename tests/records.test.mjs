@@ -9,6 +9,12 @@ import {
   states,
   relatedSchools,
   operatingCount,
+  tn,
+  ittMA,
+  ittTN,
+  parchment,
+  campusEnd,
+  campusSource,
 } from '../src/records.ts'
 
 const find = (id) => schools.find((s) => s.id === id)
@@ -30,12 +36,25 @@ test('Similar schools stay distinct and aliases work', () => {
   assert.equal(search('Not a known institution').length, 0)
 })
 test('ITT year and campus conditions, including missing and invalid years', () => {
-  const route = (year, state = 'Tennessee') => guide(find('itt'), state, year, docs[0])
+  const itt = find('itt')
+  const route = (year, state = 'Tennessee', doc = docs[0]) => guide(itt, state, year, doc)
   assert.match(route('2000').title, /Commission/)
   assert.equal(route('2001').title, 'Parchment')
   assert.equal(route('2000', 'Massachusetts').title, 'Parchment')
   assert.equal(route('2010', 'Other state').confirmed, false)
   for (const y of ['', '0', '204', '2017', '-1', '200A']) assert.equal(route(y).confirmed, false)
+  for (const doc of docs.slice(1)) {
+    assert.deepEqual([route('2000', 'Tennessee', doc).confirmed, route('2000', 'Tennessee', doc).url], [false, tn])
+    assert.deepEqual([route('2001', 'Tennessee', doc).confirmed, route('2001', 'Tennessee', doc).url], [false, parchment])
+    assert.deepEqual([route('2000', 'Massachusetts', doc).confirmed, route('2000', 'Massachusetts', doc).url], [false, ittMA])
+    assert.deepEqual([route('', 'Tennessee', doc).confirmed, route('', 'Tennessee', doc).url], [false, ittTN])
+    assert.deepEqual([route('2010', 'Other state', doc).confirmed, route('2010', 'Other state', doc).url], [false, parchment])
+  }
+  assert.equal(campusSource(itt, 'Massachusetts'), ittMA)
+  assert.equal(campusSource(itt, 'Other state'), parchment)
+  assert.equal(campusSource(itt, 'Tennessee'), ittTN)
+  assert.equal(campusEnd(find('briarcliffe'), 'Lynbrook'), 1998)
+  assert.equal(campusEnd(find('briarcliffe'), 'Bethpage'), 2018)
 })
 test('Restrict records and locations to verified combinations', () => {
   assert.equal(guide(find('uarts'), '', '2015', docs[0]).confirmed, true)

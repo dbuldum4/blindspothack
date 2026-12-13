@@ -140,7 +140,7 @@ export default function Scan({ close }: { close: () => void }) {
     }
   }
   return (
-    <>
+    <div className={done ? 'scanDone' : undefined}>
       <ScanLine />
       <h2 id="modalTitle">{done ? 'Check the match' : 'Scan a document'}</h2>
       {!done && !busy && (
@@ -231,27 +231,29 @@ export default function Scan({ close }: { close: () => void }) {
               </optgroup>
             </select>
           </label>
-          {selected?.campuses && (
+          <div className={selected?.campuses ? 'scanRow' : undefined}>
+            {selected?.campuses && (
+              <label>
+                Campus
+                <select value={campus} onChange={(e) => setCampus(e.target.value)}>
+                  <option value="">Select your campus</option>
+                  {selected.campuses.map((c) => (
+                    <option key={c}>{c}</option>
+                  ))}
+                </select>
+              </label>
+            )}
             <label>
-              Campus
-              <select value={campus} onChange={(e) => setCampus(e.target.value)}>
-                <option value="">Select your campus</option>
-                {selected.campuses.map((c) => (
-                  <option key={c}>{c}</option>
-                ))}
-              </select>
+              Last year attended
+              <input
+                value={year}
+                maxLength={4}
+                inputMode="numeric"
+                placeholder="YYYY"
+                onChange={(e) => setYear(e.target.value.replace(/\D/g, ''))}
+              />
             </label>
-          )}
-          <label>
-            Last year attended
-            <input
-              value={year}
-              maxLength={4}
-              inputMode="numeric"
-              placeholder="YYYY"
-              onChange={(e) => setYear(e.target.value.replace(/\D/g, ''))}
-            />
-          </label>
+          </div>
           <div className="tools">
             <button
               className="primary"
@@ -278,6 +280,6 @@ export default function Scan({ close }: { close: () => void }) {
         <ShieldCheck size={18} />
         Scans stay on this device. We don’t save your file.
       </small>
-    </>
+    </div>
   )
 }

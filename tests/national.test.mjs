@@ -1,7 +1,14 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { search, detect, docs, guide, directory, closures, states, schools } from '../src/records.ts'
-import { spanishGuide, spanishDraft } from '../src/spanish.ts'
+import {
+  spanishGuide,
+  spanishDraft,
+  spanishCampus,
+  spanishState,
+  spanishStatus,
+  spanishLocation,
+} from '../src/spanish.ts'
 import { labels } from '../src/checks.ts'
 import checks from '../src/links.json' with { type: 'json' }
 
@@ -56,6 +63,24 @@ test('Spanish keeps each official route and its level of certainty', () => {
     }
   }
   assert.match(spanishDraft(search('ITT')[0], docs[0], 'Tennessee', '2000'), /hasta 2000/)
+  assert.match(spanishDraft(search('ITT')[0], docs[0], 'Other state', '2010'), /Otro estado/)
+  assert.match(
+    spanishDraft(schools.find((s) => s.id === 'briarcliffe'), docs[0], 'Bohemia (formerly Patchogue)', '2010'),
+    /Bohemia \(antes Patchogue\)/,
+  )
+  assert.equal(spanishCampus('Other state'), 'Otro estado')
+  assert.equal(spanishCampus('Bohemia (formerly Patchogue)'), 'Bohemia (antes Patchogue)')
+  assert.equal(spanishState('NY'), 'Nueva York')
+  assert.equal(spanishState('PA'), 'Pensilvania')
+  assert.equal(spanishState('DC'), 'Distrito de Columbia')
+  assert.equal(spanishState('NC'), 'Carolina del Norte')
+  assert.equal(spanishState('WV'), 'Virginia Occidental')
+  assert.equal(spanishStatus('Closed'), 'Cerrada')
+  assert.equal(spanishLocation(schools.find((s) => s.id === 'itt')), 'Varios campus, EE. UU.')
+  const closedNy = directory.find((s) => s.directoryOnly && s.end && s.state === 'NY')
+  assert.match(spanishGuide(closedNy, docs[0], guide(closedNy, '', '', docs[0])).text, /Nueva York/)
+  const lynbrookLate = guide(schools.find((s) => s.id === 'briarcliffe'), 'Lynbrook', '2010', docs[0])
+  assert.match(spanishGuide(schools.find((s) => s.id === 'briarcliffe'), docs[0], lynbrookLate).text, /1998/)
 })
 test('Dated link snapshot covers curated sources and distinguishes blocked requests', () => {
   for (const s of schools) assert.ok(checks[s.source], s.name)

@@ -448,9 +448,21 @@ export function detect(text: string) {
   return { school: s, candidates, year: years.length === 1 ? years[0] : '', campus }
 }
 
+export const campusEnd = (s: School, campus: string) =>
+  s.id === 'briarcliffe' && campus === 'Lynbrook' ? 1998 : s.end
+export const campusSource = (s: School, campus: string) =>
+  s.id === 'itt'
+    ? campus === 'Massachusetts'
+      ? ittMA
+      : campus === 'Other state'
+        ? parchment
+        : s.source
+    : s.source
+
 export type Guidance = { title: string; text: string; action: string; url: string; confirmed: boolean }
 export function guide(s: School, campus: string, year: string, doc: Doc): Guidance {
-  const unsure = (title: string, text: string, url = s.source): Guidance => ({
+  const src = campusSource(s, campus)
+  const unsure = (title: string, text: string, url = src): Guidance => ({
     title,
     text,
     url,
@@ -464,7 +476,7 @@ export function guide(s: School, campus: string, year: string, doc: Doc): Guidan
     action = 'View request instructions',
   ): Guidance => ({ title, text, url, action, confirmed: true })
   const y = Number(year)
-  const end = campus === 'Lynbrook' ? 1998 : s.end
+  const end = campusEnd(s, campus)
   if (year && (!/^\d{4}$/.test(year) || y < 1600 || y > new Date().getFullYear()))
     return unsure('Check the year', 'Use a four-digit year for when you finished or left the school.')
   if (s.change === 'Operating') {
@@ -530,45 +542,59 @@ export function guide(s: School, campus: string, year: string, doc: Doc): Guidan
         ' requests on the College of Saint Rose records page.',
       s.action!,
     )
-  if (doc !== docs[0] && !(s.id === 'alliance' && doc === docs[1]))
-    return unsure(
-      'Availability unconfirmed',
-      'We have no verified route for this document. Ask the listed transcript contact whether they hold a copy before paying a fee.',
-      s.action || s.source,
-    )
   if (s.campuses && !s.campuses.includes(campus))
     return unsure('Select your campus', 'The correct records office can depend on where you studied.')
   if (s.id === 'itt') {
+    const unconfirmed = (url: string) =>
+      unsure(
+        'Availability unconfirmed',
+        'We have no verified route for this document. Ask the listed transcript contact whether they hold a copy before paying a fee.',
+        url,
+      )
     if (campus === 'Other state')
-      return unsure(
-        'Confirm your state’s instructions',
-        'Look for ITT Technical Institute in Parchment and verify the states and years covered by the listing.',
-        parchment,
-      )
+      return doc === docs[0]
+        ? unsure(
+            'Confirm your state’s instructions',
+            'Look for ITT Technical Institute in Parchment and verify the states and years covered by the listing.',
+            parchment,
+          )
+        : unconfirmed(parchment)
     if (campus === 'Massachusetts')
-      return provider(
-        'Parchment',
-        'Massachusetts directs former ITT students to Parchment regardless of year. See the state listing for details.',
-        ittMA,
-      )
+      return doc === docs[0]
+        ? provider(
+            'Parchment',
+            'Massachusetts directs former ITT students to Parchment regardless of year. See the state listing for details.',
+            ittMA,
+          )
+        : unconfirmed(ittMA)
     if (!y)
       return unsure(
         'Enter your last year',
         'Tennessee routes ITT records differently before and after the start of 2001.',
       )
     if (y < 2001)
-      return provider(
-        'Tennessee Higher Education Commission',
-        'Tennessee holds ITT records for students who finished or withdrew before 2001. The $10 processing fee is nonrefundable even if a record is missing.',
-        tn,
-      )
-    return provider(
-      'Parchment',
-      'For 2001 and later, Tennessee directs you to Parchment. Search for ITT Technical Institute and choose the 2001–2016 listing.',
-      parchment,
-      'Open Parchment',
-    )
+      return doc === docs[0]
+        ? provider(
+            'Tennessee Higher Education Commission',
+            'Tennessee holds ITT records for students who finished or withdrew before 2001. The $10 processing fee is nonrefundable even if a record is missing.',
+            tn,
+          )
+        : unconfirmed(tn)
+    return doc === docs[0]
+      ? provider(
+          'Parchment',
+          'For 2001 and later, Tennessee directs you to Parchment. Search for ITT Technical Institute and choose the 2001–2016 listing.',
+          parchment,
+          'Open Parchment',
+        )
+      : unconfirmed(parchment)
   }
+  if (doc !== docs[0] && !(s.id === 'alliance' && doc === docs[1]))
+    return unsure(
+      'Availability unconfirmed',
+      'We have no verified route for this document. Ask the listed transcript contact whether they hold a copy before paying a fee.',
+      s.action || s.source,
+    )
   if (s.id === 'newenglandinstituteofart') {
     if (!y)
       return unsure(

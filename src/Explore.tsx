@@ -13,6 +13,8 @@ import {
   type School,
   type Doc,
   type Guidance,
+  campusEnd,
+  campusSource,
   directory,
   relatedSchools,
   locationLabel,
@@ -22,7 +24,7 @@ import {
   search,
   schools,
 } from './records'
-import { documentNames } from './spanish'
+import { documentNames, spanishCampus, spanishLocation, spanishStatus } from './spanish'
 import Status from './Status'
 import { labels, type Check } from './checks'
 import snapshot from './links.json'
@@ -93,7 +95,7 @@ export function RecordPath({ s, doc, campus, year }: Selection) {
   const names = s.federal?.names
   const result = guide(s, campus, year, doc)
   const details = s.aliases?.filter((a) => !names?.some((n) => n[1] === a))
-  const end = campus === 'Lynbrook' ? 1998 : s.end
+  const end = campusEnd(s, campus)
   return (
     <div className="history">
       <h2>
@@ -356,41 +358,45 @@ export function Download({
   year,
   doc,
   result,
+  source,
   draft,
   es,
-}: Selection & { result: Guidance; draft: string; es: boolean }) {
-  const lines = [
-    es ? 'Last Registrar  /  Guía de solicitud' : 'Last Registrar  /  Records request guide',
-    '',
-    s.name,
-    locationLabel(s),
-    s.change + (s.end ? ' ' + s.end : ''),
-    campus,
-    year && (es ? 'Último año de asistencia ' : 'Last attended ') + year,
-    es ? documentNames[docs.indexOf(doc)] : doc,
-    '',
-    result.confirmed
-      ? es
-        ? 'Dónde solicitar'
-        : 'Where to request'
-      : es
-        ? 'Sin confirmar'
-        : 'Needs confirmation',
-    result.title,
-    result.text,
-    result.url,
-    '',
-    es ? 'Fuente oficial' : 'Official source',
-    s.source,
-    '',
-    es
-      ? 'Confirma los costos y la disponibilidad antes de hacer el pedido. No envíes identificadores personales por correo.'
-      : 'Confirm availability and fees before ordering. Avoid sending personal identifiers by email.',
-    '',
-    draft,
+}: Selection & { result: Guidance; source?: string; draft: string; es: boolean }) {
+  const end = campusEnd(s, campus)
+  const officialSource = source || (s.change === 'Operating' ? result.url : campusSource(s, campus))
+  const sections = [
+    [es ? 'Last Registrar  /  Guía de solicitud' : 'Last Registrar  /  Records request guide'],
+    [
+      s.name,
+      es ? spanishLocation(s) : locationLabel(s),
+      (es ? spanishStatus(s.change) : s.change) + (end ? ' ' + end : ''),
+      campus && (es ? spanishCampus(campus) : campus),
+      year && (es ? 'Último año de asistencia ' : 'Last attended ') + year,
+      es ? documentNames[docs.indexOf(doc)] : doc,
+    ].filter(Boolean),
+    [
+      result.confirmed
+        ? es
+          ? 'Dónde solicitar'
+          : 'Where to request'
+        : es
+          ? 'Sin confirmar'
+          : 'Needs confirmation',
+      result.title,
+      result.text,
+      result.url,
+    ],
+    [es ? 'Fuente oficial' : 'Official source', officialSource],
+    [
+      es
+        ? 'Confirma los costos y la disponibilidad antes de hacer el pedido. No envíes identificadores personales por correo.'
+        : 'Confirm availability and fees before ordering. Avoid sending personal identifiers by email.',
+    ],
+    [draft],
   ]
+  const content = sections.map((sec) => sec.join('\n')).join('\n\n')
   return (
-    <button onClick={() => save(s.id + '-guide', lines.join('\n'))}>
+    <button onClick={() => save(s.id + '-guide', content)}>
       <DownloadIcon size={17} />
       {es ? 'Descargar guía' : 'Download guide'}
     </button>
@@ -431,7 +437,12 @@ export function Correction({ school, query }: { school?: School; query?: string 
         className="outlined"
         disabled={!note.trim() || (!school && !name.trim())}
         onClick={() =>
-          save('directory-report', [school?.name || name, school?.id, school?.source, note].join('\n'))
+          save(
+            'directory-report',
+            [school?.name || name.trim(), school?.id, school?.source, note.trim()]
+              .filter(Boolean)
+              .join('\n'),
+          )
         }
       >
         Download report

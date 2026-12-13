@@ -28,13 +28,12 @@ import {
   ChevronRight,
 } from 'lucide-react'
 import {
+  campusSource,
   docs,
   guide,
   ittTN,
-  ittMA,
   matchCampus,
   normalize,
-  parchment,
   locationLabel,
   ma,
   ny,
@@ -50,7 +49,7 @@ import {
   type School,
   type Doc,
 } from './records.ts'
-import { spanishDraft, spanishGuide, documentNames } from './spanish'
+import { spanishCampus, spanishDraft, spanishGuide, documentNames } from './spanish'
 import Scan from './Scan'
 import { Explore, RecordPath, Health, Download, Correction } from './Explore'
 
@@ -505,7 +504,7 @@ function Record({
   s: School
   b: Bookmarks
   params: URLSearchParams
-  openDraft: (v: string) => void
+  openDraft: (v: string, es: boolean) => void
 }) {
   const [es, setEs] = useState(params.get('lang') === 'es')
   const [year, setYear] = useState(params.get('year') || '')
@@ -526,14 +525,7 @@ function Record({
   const result = es ? spanishGuide(s, doc, route) : route
   const operating = s.change === 'Operating'
 
-  const source =
-    s.id === 'itt' && campus !== 'Tennessee'
-      ? campus === 'Massachusetts'
-        ? ittMA
-        : parchment
-      : operating
-        ? result.url
-        : s.source
+  const source = operating ? result.url : campusSource(s, campus)
   const alt = s.id === 'briarcliff' ? schools[3] : s.id === 'briarcliffe' ? schools[2] : null
   const draft = es
     ? spanishDraft(s, doc, campus, year)
@@ -580,7 +572,7 @@ Thank you,
             {s.campuses && (
               <Dropdown
                 label={s.id === 'itt' ? (es ? 'Estado del campus' : 'Campus state') : 'Campus'}
-                options={s.campuses.map((c) => [c, es && c === 'Other state' ? 'Otro estado' : c])}
+                options={s.campuses.map((c) => [c, es ? spanishCampus(c) : c])}
                 value={campus}
                 onChange={setCampus}
               />
@@ -594,7 +586,7 @@ Thank you,
                 inputMode="numeric"
                 type="text"
                 maxLength={4}
-                placeholder={s.id === 'itt' ? 'e.g. 2000' : 'YYYY'}
+                placeholder={s.id === 'itt' ? (es ? 'p. ej., 2000' : 'e.g. 2000') : es ? 'AAAA' : 'YYYY'}
                 value={year}
                 onChange={(e) => setYear(e.target.value.replace(/\D/g, ''))}
               />
@@ -647,11 +639,11 @@ Thank you,
               <Out url={result.url} primary>
                 {result.action}
               </Out>
-              <button onClick={() => openDraft(draft)}>
+              <button onClick={() => openDraft(draft, es)}>
                 <Mail size={17} />
                 {es ? 'Redactar correo' : 'Draft an email'}
               </button>
-              <Download {...{ s, doc, campus, year, result, draft, es }} />
+              <Download {...{ s, doc, campus, year, result, source, draft, es }} />
               <button onClick={() => window.print()}>
                 <Printer size={17} />
                 {es ? 'Imprimir' : 'Print'}
@@ -698,15 +690,22 @@ Thank you,
 function Modal({ children, close }: { children: ReactNode; close: () => void }) {
   const ref = useRef<HTMLDialogElement>(null)
   useEffect(() => {
+    const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null
     const dialog = ref.current!
     dialog.showModal()
-    return () => dialog.close()
+    return () => {
+      dialog.close()
+      if (opener?.isConnected) opener.focus()
+    }
   }, [])
   return (
     <dialog
       ref={ref}
       aria-labelledby="modalTitle"
-      onCancel={close}
+      onCancel={(e) => {
+        e.preventDefault()
+        close()
+      }}
       onClick={(e) => {
         if (e.target === ref.current) close()
       }}
@@ -720,23 +719,35 @@ function Modal({ children, close }: { children: ReactNode; close: () => void }) 
     </dialog>
   )
 }
-function Draft({ text }: { text: string }) {
+function Draft({ text, es }: { text: string; es: boolean }) {
   const [v, set] = useState(text)
-  const [status, setStatus] = useState('Copy draft')
+  const [status, setStatus] = useState<'copy' | 'copied' | 'manual'>('copy')
+  const labels = es
+    ? {
+        copy: 'Copiar borrador',
+        copied: 'Copiado',
+        manual: 'Selecciona y copia manualmente',
+      }
+    : {
+        copy: 'Copy draft',
+        copied: 'Copied',
+        manual: 'Select and copy manually',
+      }
   return (
-    <>
+    <div lang={es ? 'es' : 'en'}>
       <Mail />
-      <h2 id="modalTitle">Draft an inquiry</h2>
+      <h2 id="modalTitle">{es ? 'Redactar una consulta' : 'Draft an inquiry'}</h2>
       <p>
-        Edit the message, then copy it into your email app. Use the official contact listed by the school
-        or state.
+        {es
+          ? 'Edita el mensaje y cópialo en tu aplicación de correo. Usa el contacto oficial indicado por la institución o el estado.'
+          : 'Edit the message, then copy it into your email app. Use the official contact listed by the school or state.'}
       </p>
       <textarea
-        aria-label="Email draft"
+        aria-label={es ? 'Borrador de correo' : 'Email draft'}
         value={v}
         onChange={(e) => {
           set(e.target.value)
-          setStatus('Copy draft')
+          setStatus('copy')
         }}
       />
       <button
@@ -744,17 +755,17 @@ function Draft({ text }: { text: string }) {
         onClick={async () => {
           try {
             await navigator.clipboard.writeText(v)
-            setStatus('Copied')
+            setStatus('copied')
           } catch {
             document.querySelector<HTMLTextAreaElement>('dialog textarea')?.select()
-            setStatus('Select and copy manually')
+            setStatus('manual')
           }
         }}
       >
-        {status === 'Copied' ? <Check size={17} /> : <Copy size={17} />}
-        {status}
+        {status === 'copied' ? <Check size={17} /> : <Copy size={17} />}
+        {labels[status]}
       </button>
-    </>
+    </div>
   )
 }
 function Help() {
@@ -814,7 +825,7 @@ function Help() {
 function App() {
   const [hash, setHash] = useState(location.hash)
   const [dialog, setDialog] = useState('')
-  const [draft, setDraft] = useState('')
+  const [draft, setDraft] = useState({ text: '', es: false })
   const [saved, setSaved] = useState(savedIds)
   const [message, setMessage] = useState('')
   const [route, query] = hash.slice(2).split('?')
@@ -872,8 +883,8 @@ function App() {
             s={school}
             params={params}
             b={b}
-            openDraft={(text) => {
-              setDraft(text)
+            openDraft={(text, es) => {
+              setDraft({ text, es })
               setDialog('draft')
             }}
           />
@@ -899,7 +910,7 @@ function App() {
           {dialog === 'scan' ? (
             <Scan close={() => setDialog('')} />
           ) : dialog === 'draft' ? (
-            <Draft text={draft} />
+            <Draft text={draft.text} es={draft.es} />
           ) : (
             <Help />
           )}

@@ -1,5 +1,48 @@
 import { docs, locationLabel, states, type Doc, type Guidance, type School } from './records'
 
+export const spanishStates: Record<string, string> = {
+  DC: 'Distrito de Columbia',
+  HI: 'Hawái',
+  LA: 'Luisiana',
+  MI: 'Míchigan',
+  MO: 'Misuri',
+  MS: 'Misisipi',
+  NC: 'Carolina del Norte',
+  ND: 'Dakota del Norte',
+  NH: 'Nuevo Hampshire',
+  NJ: 'Nueva Jersey',
+  NM: 'Nuevo México',
+  NY: 'Nueva York',
+  OR: 'Oregón',
+  PA: 'Pensilvania',
+  SC: 'Carolina del Sur',
+  SD: 'Dakota del Sur',
+  WV: 'Virginia Occidental',
+}
+export const spanishState = (code: string) => spanishStates[code] || states[code] || code
+const statusNames: Record<string, string> = {
+  Closed: 'Cerrada',
+  Merged: 'Fusionada',
+  Renamed: 'Renombrada',
+  Listed: 'En el directorio',
+  Operating: 'En funcionamiento',
+  'IPEDS 2024': 'IPEDS 2024',
+}
+export const spanishStatus = (change: string) => statusNames[change] || change
+export function spanishCampus(campus: string) {
+  if (campus === 'Other state') return 'Otro estado'
+  return campus.replace(' (formerly ', ' (antes ')
+}
+export function spanishLocation(s: School) {
+  if (s.id === 'itt') return 'Varios campus, EE. UU.'
+  if (s.city === 'New York campuses') return 'Campus en Nueva York, NY'
+  if (s.city === 'Bethpage, Bohemia & Lynbrook') return 'Bethpage, Bohemia y Lynbrook, NY'
+  if (s.city === 'Milton and Newton') return 'Milton y Newton, MA'
+  if (s.city === 'New York' && s.state === 'NY') return 'Nueva York, NY'
+  if (s.city === states[s.state] && s.state !== 'NY') return spanishState(s.state)
+  return locationLabel(s)
+}
+
 export const documentNames = [
   'Historial académico',
   'Duplicado del diploma',
@@ -86,13 +129,23 @@ export function spanishGuide(s: School, doc: Doc, r: Guidance): Guidance {
     action: r.confirmed ? 'Ver instrucciones' : 'Consultar fuente oficial',
   })
   if (!r.confirmed) {
+    if (r.title === 'Check your school or year') {
+      const closed = r.text.match(/\b\d{4}\b/)?.[0]
+      return translated(
+        'Revisa la institución o el año',
+        (closed
+          ? 'Este campus cerró en ' + closed + '. '
+          : 'El año indicado es posterior al cierre. ') +
+          'Elige el último año en que estudiaste allí o comprueba si buscas una institución con un nombre parecido.',
+      )
+    }
     if (r.title === 'Find the state records contact')
       return translated(
         'Contacta con el estado',
         'IPEDS indica un cierre en ' +
           s.end +
           '. Pregunta a la agencia de licencias de ' +
-          states[s.state] +
+          spanishState(s.state) +
           ' quién recibió los archivos. Indica el nombre, la ciudad y el último año de asistencia.',
       )
     if (r.title === 'Enter your last year')
@@ -135,11 +188,12 @@ export function spanishGuide(s: School, doc: Doc, r: Guidance): Guidance {
 }
 export function spanishDraft(s: School, doc: Doc, campus: string, year: string) {
   const record = documentNames[docs.indexOf(doc)]
+  const place = campus ? spanishCampus(campus) : spanishLocation(s)
   return `Asunto: Solicitud de documento — ${s.name}
 
 A la oficina de registro:
 
-Estudié en ${s.name} (${campus || locationLabel(s)})${year ? ' hasta ' + year : ''}. Deseo solicitar el siguiente documento: ${record.toLowerCase()}.
+Estudié en ${s.name} (${place})${year ? ' hasta ' + year : ''}. Deseo solicitar el siguiente documento: ${record.toLowerCase()}.
 
 ¿Podrían confirmar si lo conservan y cómo solicitarlo de forma segura? Agradecería información sobre los costos, los plazos y los requisitos de identificación. Si otra oficina conserva el documento, les agradecería que me indicaran a quién contactar.
 
