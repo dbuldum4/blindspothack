@@ -290,6 +290,9 @@ export const schools: School[] = [
   })),
 ]
 
+const matchesHolder = (holder: string, name: string) =>
+  holder === name || holder.startsWith(name + ' ')
+
 // A current registrar may also handle records under another institution’s name.
 export function relatedSchools(s: School) {
   if (s.unavailable) return []
@@ -297,8 +300,8 @@ export function relatedSchools(s: School) {
     other.unavailable
       ? false
       : s.change === 'Operating'
-        ? other.change !== 'Operating' && other.holder === s.name
-        : other.change === 'Operating' && s.holder === other.name,
+        ? other.change !== 'Operating' && matchesHolder(other.holder, s.name)
+        : other.change === 'Operating' && matchesHolder(s.holder, other.name),
   )
 }
 
@@ -315,7 +318,7 @@ export const normalize = (s: string) =>
 export const locationLabel = (s: School) =>
   s.id === 'itt'
     ? 'Multiple campuses, US'
-    : s.city === states[s.state]
+    : s.city === states[s.state] && s.state !== 'NY'
       ? s.city
       : s.city + ', ' + s.state
 

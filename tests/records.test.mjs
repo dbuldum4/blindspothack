@@ -15,6 +15,7 @@ import {
   parchment,
   campusEnd,
   campusSource,
+  locationLabel,
 } from '../src/records.ts'
 
 const find = (id) => schools.find((s) => s.id === id)
@@ -167,6 +168,12 @@ test('Separate the registrar’s own instructions from records it holds for anot
   assert.deepEqual(relatedSchools(current), [closed])
   assert.notEqual(guide(current, '', '', docs[0]).url, guide(closed, '', '', docs[0]).url)
   assert.equal(relatedSchools(find('us-pace')).length, 3)
+  assert.ok(relatedSchools(find('us-bu')).some((s) => s.id === 'nefmc'))
+  assert.ok(relatedSchools(find('nefmc')).some((s) => s.id === 'us-bu'))
+  assert.equal(locationLabel(find('us-nyu')), 'New York, NY')
+  assert.equal(locationLabel(find('alliance')), 'New York, NY')
+  assert.equal(locationLabel(find('bennett')), 'Millbrook, NY')
+  assert.equal(locationLabel(find('hiwassee')), 'Tennessee')
   const scan = detect(current.name + ' — ' + closed.name)
   assert.equal(scan.school, undefined)
   assert.deepEqual(scan.candidates, [current, closed])

@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import {
   ArrowDown,
   ArrowUpRight,
@@ -16,6 +16,8 @@ import {
   campusEnd,
   campusSource,
   directory,
+  ittMA,
+  ma,
   relatedSchools,
   locationLabel,
   ipedsSource,
@@ -178,8 +180,10 @@ export function RecordPath({ s, doc, campus, year }: Selection) {
 
 function Paths({ params }: { params: URLSearchParams }) {
   const [q, setQ] = useState('')
-  const selected =
-    directory.find((s) => s.id === params.get('id')) || schools.find((s) => s.id === 'us-pace')!
+  const requestedId = params.get('id')
+  const selected = requestedId
+    ? directory.find((s) => s.id === requestedId)
+    : schools.find((s) => s.id === 'us-pace')!
   const candidates = q
     ? search(q)
         .filter((s) => !s.directoryOnly || s.federal?.names)
@@ -187,7 +191,7 @@ function Paths({ params }: { params: URLSearchParams }) {
     : ['us-pace', 'alliance', 'uarts', 'us-umassd', 'us-bu', 'nces-128896'].map((id) =>
         directory.find((s) => s.id === id)!,
       )
-  const page = '#/school/' + selected.id
+  const page = selected ? '#/school/' + selected.id : '#/directory'
   return (
     <>
       <h1>Follow the records</h1>
@@ -225,35 +229,58 @@ function Paths({ params }: { params: URLSearchParams }) {
           </div>
         </div>
         <div className="panel pathView">
-          <div className="sectionbar">
-            <a href={page}>
-              {selected.name} <ArrowUpRight size={17} />
-            </a>
-            <Status s={selected} />
-          </div>
-          <RecordPath s={selected} campus={selected.campuses?.[0] || ''} year="" doc={docs[0]} />
-          <a href={page} className="primary">
-            View guidance <ChevronRight size={16} />
-          </a>
-          <a
-            className="sourceLine"
-            href={selected.federal?.names ? ipedsSource(selected.federal.year) : selected.source}
-            target="_blank"
-            rel="noreferrer"
-          >
-            Official source ↗
-          </a>
+          {selected ? (
+            <>
+              <div className="sectionbar">
+                <a href={page}>
+                  {selected.name} <ArrowUpRight size={17} />
+                </a>
+                <Status s={selected} />
+              </div>
+              <RecordPath s={selected} campus={selected.campuses?.[0] || ''} year="" doc={docs[0]} />
+              <a href={page} className="primary">
+                View guidance <ChevronRight size={16} />
+              </a>
+              <a
+                className="sourceLine"
+                href={selected.federal?.names ? ipedsSource(selected.federal.year) : selected.source}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Official source ↗
+              </a>
+            </>
+          ) : (
+            <div className="empty">
+              <h2>School not found</h2>
+              <p>
+                We couldn’t find a school with that address. Choose a listing on the left or search the
+                directory.
+              </p>
+              <a className="link" href="#/directory">
+                Browse the school directory <ChevronRight size={16} />
+              </a>
+            </div>
+          )}
         </div>
       </div>
     </>
   )
+}
+const extraLinks: Record<string, { name: string; href: string }> = {
+  [ma]: { name: 'Massachusetts closed institution directory', href: '#/directory?state=MA' },
+  [ittMA]: {
+    name: 'ITT Technical Institute (Massachusetts)',
+    href: '#/school/itt?campus=Massachusetts',
+  },
 }
 const list = Object.entries(checks)
   .map(([url, c]) => {
     const associated = schools.filter((s) =>
       [s.source, s.action, s.verification, s.diploma].includes(url),
     )
-    return { url, c, associated }
+    const extra = extraLinks[url]
+    return { url, c, associated, extra }
   })
   .sort((a, b) => Number(a.c.status === 'ok') - Number(b.c.status === 'ok'))
 export function Health({ url }: { url: string }) {
@@ -271,9 +298,12 @@ function Monitor({ params }: { params: URLSearchParams }) {
   const [q, setQ] = useState(params.get('q') || '')
   const [filter, setFilter] = useState('')
   const filtered = list.filter(
-    ({ url, c, associated }) =>
+    ({ url, c, associated, extra }) =>
       (!filter || c.status === filter) &&
-      [url, ...associated.map((s) => s.name)].join(' ').toLowerCase().includes(q.trim().toLowerCase()),
+      [url, extra?.name || '', ...associated.map((s) => s.name)]
+        .join(' ')
+        .toLowerCase()
+        .includes(q.trim().toLowerCase()),
   )
   const [limit, setLimit] = useState(20)
   return (
@@ -310,7 +340,7 @@ function Monitor({ params }: { params: URLSearchParams }) {
         />
       </label>
       <div className="panel watch">
-        {filtered.slice(0, limit).map(({ url, c, associated }) => (
+        {filtered.slice(0, limit).map(({ url, c, associated, extra }) => (
           <div key={url}>
             <div>
               <div className="checkNames">
@@ -319,6 +349,7 @@ function Monitor({ params }: { params: URLSearchParams }) {
                     {s.name}
                   </a>
                 ))}
+                {extra && <a href={extra.href}>{extra.name}</a>}
               </div>
               <a className="sourceLine" href={url} target="_blank" rel="noreferrer">
                 {url} ↗
@@ -410,7 +441,11 @@ export function Download({
 }
 export function Correction({ school, query }: { school?: School; query?: string }) {
   const [note, setNote] = useState('')
-  const [name, setName] = useState('')
+  const [name, setName] = useState(query || '')
+  const [edited, setEdited] = useState(false)
+  useEffect(() => {
+    if (!edited) setName(query || '')
+  }, [query, edited])
   return (
     <details className="correction">
       <summary>
@@ -425,8 +460,11 @@ export function Correction({ school, query }: { school?: School; query?: string 
           School and city
           <input
             value={name}
-            placeholder={query || 'School name and location'}
-            onChange={(e) => setName(e.target.value)}
+            placeholder="School name and location"
+            onChange={(e) => {
+              setEdited(true)
+              setName(e.target.value)
+            }}
           />
         </label>
       )}

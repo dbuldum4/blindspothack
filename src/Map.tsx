@@ -41,9 +41,18 @@ const points = closures
       b.entry.end! - a.entry.end! ||
       a.entry.name.localeCompare(b.entry.name),
   )
+const validYears = new Set(Array.from({ length: 10 }, (_, i) => String(2024 - i)))
+const validState = (raw: string | null) => {
+  const code = (raw || '').trim().toUpperCase()
+  return states[code] ? code : ''
+}
+const validYear = (raw: string | null) => {
+  const y = (raw || '').trim()
+  return validYears.has(y) ? y : ''
+}
 export default function ClosureMap({ params }: { params: URLSearchParams }) {
-  const [state, setState] = useState(params.get('state') || '')
-  const [year, setYear] = useState(params.get('year') || '')
+  const [state, setState] = useState(() => validState(params.get('state')))
+  const [year, setYear] = useState(() => validYear(params.get('year')))
   const [q, setQ] = useState(params.get('q') || '')
   const [hover, setHover] = useState('')
   function update(region: string, date: string, term: string) {

@@ -415,7 +415,7 @@
 .empty summary {
   margin: auto;
 }
-@media (max-width: 970px) {
+@media (min-width: 721px) and (max-width: 970px) {
   nav {
     gap: 17px;
     font-size: 14px;
@@ -423,6 +423,8 @@
   nav .saves {
     padding-left: 14px;
   }
+}
+@media (max-width: 970px) {
   .logo {
     font-size: 24px;
   }

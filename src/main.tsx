@@ -31,7 +31,6 @@ import {
   campusSource,
   docs,
   guide,
-  ittTN,
   matchCampus,
   normalize,
   locationLabel,
@@ -62,7 +61,8 @@ const schoolLink = (s: School, query = '') => {
   return '#/school/' + s.id + (campus ? '?' + new URLSearchParams({ campus }) : '')
 }
 function MatchLabel({ s, q }: { s: School; q: string }) {
-  const alias = q && s.aliases?.find((n) => normalize(n).includes(normalize(q)))
+  const nq = normalize(q)
+  const alias = nq && s.aliases?.find((n) => normalize(n).includes(nq))
   return (
     <small>
       {locationLabel(s)}
@@ -362,6 +362,10 @@ function Dropdown({
     </label>
   )
 }
+function validState(raw: string | null) {
+  const code = (raw || '').trim().toUpperCase()
+  return states[code] ? code : ''
+}
 function Directory({
   b,
   params,
@@ -372,8 +376,12 @@ function Directory({
   onlySaved: boolean
 }) {
   const [q, setQ] = useState(params.get('q') || '')
-  const [state, setState] = useState(params.get('state') || '')
-  const [status, setStatus] = useState(statuses.find((v) => v === params.get('status')) || '')
+  const [state, setState] = useState(() => validState(params.get('state')))
+  const [status, setStatus] = useState(
+    () =>
+      statuses.find((v) => v.toLowerCase() === (params.get('status') || '').trim().toLowerCase()) ||
+      '',
+  )
   const [limit, setLimit] = useState(20)
   const all = search(q).filter(
     (s) =>
@@ -817,7 +825,7 @@ function Help() {
           partial and the artwork is illustrative.
         </p>
         <Out url={ipedsSource(2024)}>NCES IPEDS data</Out>
-        {Object.entries({ Massachusetts: ma, 'New York': ny, Pennsylvania: pa, Tennessee: ittTN }).map(
+        {Object.entries({ Massachusetts: ma, 'New York': ny, Pennsylvania: pa, Tennessee: tn }).map(
           ([k, v]) => (
             <Out key={k} url={v}>
               {k}
@@ -828,38 +836,64 @@ function Help() {
     </>
   )
 }
+function NotFound() {
+  return (
+    <section className="wrap subpage directory">
+      <a className="back" href="#/directory">
+        <ArrowLeft size={16} /> School directory
+      </a>
+      <h1>School not found</h1>
+      <div className="panel empty">
+        <Inbox />
+        <p>
+          We couldn’t find a school with that address. Try searching the directory by name, former name,
+          or city.
+        </p>
+        <a className="link" href="#/directory">
+          Browse the school directory <ArrowRight size={16} />
+        </a>
+      </div>
+    </section>
+  )
+}
 function App() {
-  const [hash, setHash] = useState(location.hash)
+  const [nav, setNav] = useState(() => ({ hash: location.hash, seq: 0 }))
   const [dialog, setDialog] = useState('')
   const [draft, setDraft] = useState({ text: '', es: false })
   const [saved, setSaved] = useState(savedIds)
   const [message, setMessage] = useState('')
-  const [route, query] = hash.slice(2).split('?')
+  const [route, query] = nav.hash.replace(/^#\/?/, '').split('?')
   const [path, id] = route.split('/')
-  const school = allSchools.find((s) => s.id === id)
+  const school = path === 'school' ? allSchools.find((s) => s.id === id) : undefined
   const params = new URLSearchParams(query)
   useEffect(() => {
     function change() {
-      setHash(location.hash)
+      setNav((prev) => {
+        const prevPath = prev.hash.replace(/^#\/?/, '').split('?')[0].split('/')[0]
+        const nextPath = location.hash.replace(/^#\/?/, '').split('?')[0].split('/')[0]
+        if (!(prevPath === 'paths' && nextPath === 'paths')) window.scrollTo(0, 0)
+        return { hash: location.hash, seq: prev.seq + 1 }
+      })
       setDialog('')
-      window.scrollTo(0, 0)
     }
     window.addEventListener('hashchange', change)
     return () => window.removeEventListener('hashchange', change)
   }, [])
   useEffect(() => {
-    document.title =
-      (school?.name ||
-        (
-          {
-            map: 'Closure map',
-            paths: 'Records paths',
-            links: 'Link monitor',
-            saved: 'Saved schools',
-            directory: 'School directory',
-          } as Record<string, string>
-        )[path] ||
-        'Find your academic records') + ' | Last Registrar'
+    const titles: Record<string, string> = {
+      map: 'Closure map',
+      paths: 'Records paths',
+      links: 'Link monitor',
+      saved: 'Saved schools',
+      directory: 'School directory',
+    }
+    const pageTitle =
+      path === 'school'
+        ? school?.name || 'School not found'
+        : path
+          ? titles[path] || 'School directory'
+          : 'Find your academic records'
+    document.title = pageTitle + ' | Last Registrar'
   }, [path, school])
   useEffect(() => {
     const t = setTimeout(() => setMessage(''), 2800)
@@ -880,20 +914,25 @@ function App() {
     },
   }
   const help = () => setDialog('help')
+  const mainKey = path === 'paths' ? 'paths' : `${path}/${id || ''}/${nav.seq}`
   return (
     <>
       <Header path={path} count={saved.length} help={help} />
-      <main key={hash}>
-        {path === 'school' && school ? (
-          <Record
-            s={school}
-            params={params}
-            b={b}
-            openDraft={(text, es) => {
-              setDraft({ text, es })
-              setDialog('draft')
-            }}
-          />
+      <main key={mainKey}>
+        {path === 'school' ? (
+          school ? (
+            <Record
+              s={school}
+              params={params}
+              b={b}
+              openDraft={(text, es) => {
+                setDraft({ text, es })
+                setDialog('draft')
+              }}
+            />
+          ) : (
+            <NotFound />
+          )
         ) : ['map', 'paths', 'links'].includes(path) ? (
           <Explore path={path} params={params} />
         ) : path ? (
