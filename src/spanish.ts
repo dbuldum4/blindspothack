@@ -128,13 +128,24 @@ const notes: Record<string, string> = {
     'Usa el enlace de historiales en la página de exalumnos de Moore. Para University of the Arts, abre la ficha de UArts.',
 }
 
+const actions: Record<string, string> = {
+  'Open transcript instructions': 'Abrir instrucciones de expedientes',
+  'View request instructions': 'Ver instrucciones de solicitud',
+  'View official listing': 'Ver ficha oficial',
+  'Open Parchment': 'Abrir Parchment',
+  'Check official guidance': 'Consultar fuente oficial',
+  'Open transcript page': 'Abrir página de expedientes',
+  'Find state contacts': 'Buscar contactos estatales',
+  'Open federal listing': 'Abrir ficha federal',
+}
+
 // Keep routing, confirmation and destinations with the English guide.
 export function spanishGuide(s: School, doc: Doc, r: Guidance): Guidance {
   const translated = (title: string, text: string) => ({
     ...r,
     title,
     text,
-    action: r.confirmed ? 'Ver instrucciones' : 'Consultar fuente oficial',
+    action: actions[r.action] || (r.confirmed ? 'Ver instrucciones' : 'Consultar fuente oficial'),
   })
   if (!r.confirmed) {
     if (r.title === 'Records not available')
@@ -189,6 +200,13 @@ export function spanishGuide(s: School, doc: Doc, r: Guidance): Guidance {
         : 'Massachusetts remite a Parchment sin importar el año. Consulta las instrucciones del estado.',
     )
   }
+  if (s.id === 'saint-rose' && r.url === s.action)
+    return translated(
+      r.title,
+      'Sigue las instrucciones para solicitudes de ' +
+        documentNames[docs.indexOf(doc)].toLowerCase() +
+        ' en la página de registros de The College of Saint Rose.',
+    )
   if (s.id === 'newenglandinstituteofart' && r.title !== s.holder)
     return translated(
       r.title,
@@ -202,7 +220,7 @@ export function spanishGuide(s: School, doc: Doc, r: Guidance): Guidance {
 export function spanishDraft(s: School, doc: Doc, campus: string, year: string) {
   const record = documentNames[docs.indexOf(doc)]
   const place = campus ? spanishCampus(campus) : spanishLocation(s)
-  return `Asunto: Solicitud de documento — ${s.name}
+  return `Asunto: Solicitud de ${record.toLowerCase()} — ${s.name}
 
 A la oficina de registro:
 

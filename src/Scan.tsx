@@ -1,9 +1,13 @@
-import { useRef, useState, useEffect } from 'react'
+import { useRef, useState, useEffect, useMemo } from 'react'
 import { ArrowRight, FileText, ScanLine, ShieldCheck, Upload, LoaderCircle } from 'lucide-react'
-import { detect, locationLabel, directory as schools, search, type School } from './records.ts'
+import { az, detect, locationLabel, directory as schools, search, type School } from './records.ts'
 import Status from './Status'
 
-const sortedSchools = [...schools].sort((a, b) => a.name.localeCompare(b.name))
+const accepted = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf']
+const isAccepted = (file: File) =>
+  accepted.includes(file.type) || /\.(jpe?g|png|webp|pdf)$/i.test(file.name)
+// Errors that say which step failed, so the message can say what to try next.
+class ScanError extends Error {}
 
 function schoolOption(s: School) {
   return (
@@ -48,7 +52,7 @@ async function readCanvas(
 ) {
   const { createWorker, OEM } = await import('tesseract.js')
   if (signal.aborted) throw new Error('aborted')
-  const root = location.origin + '/ocr'
+  const root = new URL(import.meta.env.BASE_URL + 'ocr', location.origin).href
   let worker: Awaited<ReturnType<typeof createWorker>> | null = null
   let timer: number | undefined
   let fail!: (err: unknown) => void
@@ -92,7 +96,8 @@ async function readCanvas(
 }
 async function loadPage(file: File) {
   const canvas = document.createElement('canvas')
-  if (file.size > 15 * 1024 * 1024) throw Error('too large')
+  if (!isAccepted(file)) throw new ScanError('Choose a JPG, PNG, WebP or PDF file.')
+  if (file.size > 15 * 1024 * 1024) throw new ScanError('Please choose a file smaller than 15 MB.')
   if (file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf')) {
     const pdf = await import('pdfjs-dist/legacy/build/pdf.mjs')
     const worker = await import('pdfjs-dist/legacy/build/pdf.worker.min.mjs?url')
@@ -100,9 +105,10 @@ async function loadPage(file: File) {
     const task = pdf.getDocument({ data: await file.arrayBuffer(), useSystemFonts: true })
     try {
       const page = await (await task.promise).getPage(1)
+      // Keep line breaks: year detection reads labels like "Graduated:" line by line.
       const text = (await page.getTextContent()).items
-        .map((item) => ('str' in item ? item.str : ''))
-        .join(' ')
+        .map((item) => ('str' in item ? item.str + (item.hasEOL ? '\n' : '') : ''))
+        .join('')
       const box = page.getViewport({ scale: 1 })
       const viewport = page.getViewport({ scale: 1800 / Math.max(box.width, box.height) })
       canvas.width = viewport.width
@@ -136,7 +142,20 @@ export default function Scan({ close }: { close: () => void }) {
   const [query, setQuery] = useState('')
   const [candidates, setCandidates] = useState<School[]>([])
   const [campus, setCampus] = useState('')
+  const [dragging, setDragging] = useState(false)
   const selected = schools.find((s) => s.id === school)
+  const term = query.trim()
+  const directoryMatches = useMemo(
+    () => (term ? search(term) : az).filter((s) => !candidates.includes(s)),
+    [term, candidates],
+  )
+  // Keep the current choice in the list while the user searches for another.
+  const listed = [
+    ...(selected && !candidates.includes(selected) && !directoryMatches.slice(0, 50).includes(selected)
+      ? [selected]
+      : []),
+    ...directoryMatches.slice(0, 50),
+  ]
   const controller = useRef<AbortController | null>(null)
   useEffect(
     () => () => {
@@ -152,10 +171,12 @@ export default function Scan({ close }: { close: () => void }) {
     error('')
     status('Preparing document…')
     setPreview('')
+    let step: 'file' | 'ocr' = 'file'
     try {
       const { canvas, text } = file ? await loadPage(file) : { canvas: sample(), text: '' }
       if (ctrl.signal.aborted) return
       setPreview(canvas.toDataURL('image/jpeg', 0.65))
+      step = 'ocr'
       const recognized =
         text ||
         (status('Loading local text recognition…'), await readCanvas(canvas, status, ctrl.signal))
@@ -167,13 +188,19 @@ export default function Scan({ close }: { close: () => void }) {
       setSchool(result.school?.id || '')
       setCampus(result.campus)
       setDone(true)
-    } catch {
+    } catch (e) {
       if (ctrl.signal.aborted) return
       setPreview('')
       error(
-        file && file.size > 15 * 1024 * 1024
-          ? 'Please choose a file smaller than 15 MB.'
-          : 'Unable to read the file. Try a clear photo or an unlocked PDF.',
+        e instanceof ScanError
+          ? e.message
+          : step === 'file'
+            ? 'Unable to read the file. Try a clear photo or an unlocked PDF.'
+            : e instanceof Error && e.message === 'timeout'
+              ? 'Text recognition took too long. Try a smaller or clearer image.'
+              : navigator.onLine === false
+                ? 'Text recognition couldn’t load while offline. Reconnect and try again.'
+                : 'Text recognition couldn’t start. Reload the page and try again.',
       )
     } finally {
       if (!ctrl.signal.aborted) status('')
@@ -201,11 +228,16 @@ export default function Scan({ close }: { close: () => void }) {
             }}
           />
           <button
-            className="drop"
+            className={'drop' + (dragging ? ' dragging' : '')}
             onClick={() => input.current?.click()}
-            onDragOver={(e) => e.preventDefault()}
+            onDragOver={(e) => {
+              e.preventDefault()
+              setDragging(true)
+            }}
+            onDragLeave={() => setDragging(false)}
             onDrop={(e) => {
               e.preventDefault()
+              setDragging(false)
               if (e.dataTransfer.files[0]) scan(e.dataTransfer.files[0])
             }}
           >
@@ -213,7 +245,11 @@ export default function Scan({ close }: { close: () => void }) {
             <strong>Choose a file or drop it here</strong>
             <small>JPG, PNG, WebP or PDF · Up to 15 MB</small>
           </button>
-          {err && <p role="alert">{err}</p>}
+          {err && (
+            <p className="scanError" aria-hidden="true">
+              {err}
+            </p>
+          )}
           <button className="sample" onClick={() => scan()}>
             <FileText size={19} />
             Try a sample document
@@ -223,7 +259,7 @@ export default function Scan({ close }: { close: () => void }) {
       )}
       {preview && <img className="preview" alt="Document preview" src={preview} />}
       {busy && (
-        <div className="sample" role="status">
+        <div className="sample" aria-hidden="true">
           <LoaderCircle className="spin" />
           {busy}
         </div>
@@ -243,15 +279,11 @@ export default function Scan({ close }: { close: () => void }) {
               type="search"
               placeholder="Search by name or city"
               value={query}
-              onChange={(e) => {
-                setQuery(e.target.value)
-                setSchool('')
-                setCampus('')
-              }}
+              onChange={(e) => setQuery(e.target.value)}
             />
           </label>
           <label>
-            School {selected && <Status s={selected} />}
+            School
             <select
               value={school}
               onChange={(e) => {
@@ -263,14 +295,31 @@ export default function Scan({ close }: { close: () => void }) {
               {candidates.length > 0 && (
                 <optgroup label="Document matches">{candidates.map(schoolOption)}</optgroup>
               )}
-              <optgroup label="Directory · first 50 matches">
-                {(query ? search(query) : sortedSchools)
-                  .filter((s) => !candidates.includes(s))
-                  .slice(0, 50)
-                  .map(schoolOption)}
+              <optgroup
+                label={
+                  term
+                    ? directoryMatches.length > 50
+                      ? 'Directory · first 50 of ' + directoryMatches.length.toLocaleString('en-US')
+                      : 'Directory · ' +
+                        directoryMatches.length +
+                        (directoryMatches.length === 1 ? ' match' : ' matches')
+                    : 'Directory · A–Z'
+                }
+              >
+                {listed.map(schoolOption)}
+                {term && !directoryMatches.length && (
+                  <option disabled value="none">
+                    No schools match “{term}”
+                  </option>
+                )}
               </optgroup>
             </select>
           </label>
+          {selected && (
+            <div className="scanStatus">
+              <Status s={selected} />
+            </div>
+          )}
           <div className={selected?.campuses ? 'scanRow' : undefined}>
             {selected?.campuses && (
               <label>
@@ -299,7 +348,10 @@ export default function Scan({ close }: { close: () => void }) {
               className="primary"
               disabled={!selected || Boolean(selected.campuses && !campus)}
               onClick={() => {
-                location.hash = '#/school/' + school + '?' + new URLSearchParams({ year, campus })
+                const p = new URLSearchParams()
+                if (campus) p.set('campus', campus)
+                if (year) p.set('year', year)
+                location.hash = '#/school/' + school + (p.size ? '?' + p : '')
                 close()
               }}
             >
@@ -316,6 +368,13 @@ export default function Scan({ close }: { close: () => void }) {
           </div>
         </>
       )}
+      {/* Always mounted so screen readers announce changes. */}
+      <p className="visuallyHidden" role="status">
+        {busy}
+      </p>
+      <p className="visuallyHidden" role="alert">
+        {err}
+      </p>
       <small className="safe">
         <ShieldCheck size={18} />
         Scans stay on this device. We don’t save your file.

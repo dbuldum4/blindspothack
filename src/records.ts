@@ -313,8 +313,10 @@ export const normalize = (s: string) =>
     .replace(/&/g, ' and ')
     .replace(/[^a-z0-9]+/g, ' ')
     .trim()
-    .replace(/\bst\b/g, 'saint')
-    .replace(/\bmt\b/g, 'mount')
+    // Expand "St"/"Mt" only before another word, so the state codes MT and a
+    // trailing street suffix ("Main St") stay as written.
+    .replace(/\bst (?=[a-z])/g, 'saint ')
+    .replace(/\bmt (?=[a-z])/g, 'mount ')
 export const locationLabel = (s: School) =>
   s.id === 'itt'
     ? 'Multiple campuses, US'
@@ -322,13 +324,19 @@ export const locationLabel = (s: School) =>
       ? s.city
       : s.city + ', ' + s.state
 
-// Allow a one-letter error without silently choosing between similar schools.
+// Allow a one-letter error or a swapped pair of letters without silently choosing
+// between similar schools. Short words must match exactly.
 function close(word: string, other: string) {
-  if (word.length < 5 || Math.abs(word.length - other.length) > 1) return false
+  if (Math.min(word.length, other.length) < 5 || Math.abs(word.length - other.length) > 1)
+    return false
   if (word.length > other.length) [word, other] = [other, word]
   let i = 0
   while (i < word.length && word[i] === other[i]) i++
-  return word.slice(i + (word.length === other.length ? 1 : 0)) === other.slice(i + 1)
+  if (word.length < other.length) return word.slice(i) === other.slice(i + 1)
+  return (
+    word.slice(i + 1) === other.slice(i + 1) ||
+    (word[i] === other[i + 1] && word[i + 1] === other[i] && word.slice(i + 2) === other.slice(i + 2))
+  )
 }
 const ittRegions: Record<string, string[]> = {
   Tennessee: [
@@ -344,6 +352,11 @@ const ittRegions: Record<string, string[]> = {
   Massachusetts: ['ma', 'massachusetts', 'norwood', 'wilmington'],
 }
 const ittAmbiguousCities = new Set(['cordova', 'norwood', 'wilmington'])
+const ittCampuses = (ipeds as unknown as Federal[]).filter((e) =>
+  e.name.startsWith('ITT Technical Institute-'),
+)
+// States with at least one ITT campus in IPEDS.
+export const ittStates = new Set(ittCampuses.map((e) => e.state))
 const ittStateCode: Record<string, string> = { Tennessee: 'TN', Massachusetts: 'MA' }
 const ambiguousStateCodes = new Set([
   'AL',
@@ -387,7 +400,9 @@ function explicitStates(text: string) {
     if (!states[code]) continue
     const before = stripped.slice(Math.max(0, m.index! - 6), m.index!)
     const after = stripped.slice(m.index! + 2, m.index! + 12)
-    const inAddress = /,\s*$/.test(before) || /^\s+\d{5}\b/.test(after)
+    const isDegree = /^\s+(?:degree|program|in\b|candidate)/i.test(after)
+    const inAddress =
+      raw === code && ((/,\s*$/.test(before) && !isDegree) || /^\s+\d{5}\b/.test(after))
     if (
       inAddress ||
       (raw === code && !ambiguousStateCodes.has(code) && (!allCaps || code !== 'OH'))
@@ -407,6 +422,8 @@ export function matchCampus(s: School, text: string) {
       return words.some((word) => {
         const w = normalize(word)
         if (!clean.includes(' ' + w + ' ')) return false
+        // "MA" is also a degree ("MA Degree"), so only count it as a written state.
+        if (w === 'ma' && !mentioned.has('MA')) return false
         if (ittAmbiguousCities.has(w)) {
           if (w === 'cordova' && clean.includes(' rancho cordova ')) return false
           if (mentioned.size > 0 && !mentioned.has(regionCode)) return false
@@ -414,7 +431,12 @@ export function matchCampus(s: School, text: string) {
         return true
       })
     })
-    return matched?.length === 1 ? matched[0] : ''
+    if (matched?.length) return matched.length === 1 ? matched[0] : ''
+    // Every other ITT state routes the same way, so an explicit state is enough.
+    const others = [...mentioned].filter((c) => c !== 'TN' && c !== 'MA')
+    return others.length && others.length === mentioned.size && others.some((c) => ittStates.has(c))
+      ? 'Other state'
+      : ''
   }
   const matched = s.campuses?.filter((c) => {
     const words = c.split(/ \(formerly |\)/).filter(Boolean)
@@ -463,7 +485,7 @@ for (const entry of ipeds as unknown as Federal[]) {
   if (end && entry.point) closures.push({ school, entry })
 }
 export const statuses = [...new Set(directory.map((s) => s.change))].sort()
-const az = [...directory].sort((a, b) => a.name.localeCompare(b.name))
+export const az = [...directory].sort((a, b) => a.name.localeCompare(b.name))
 const junkKeywords = new Set([
   'inc',
   'llc',
@@ -490,17 +512,31 @@ const index = az.map((s) => {
     .filter((k) => k && !junkKeywords.has(k))
   const locations = [
     s.city,
-    s.state,
     states[s.state],
     ...(s.id === 'itt' ? Object.values(ittRegions).flat() : s.campuses || []),
-  ]
+  ].map(normalize)
+  // Normalize each part separately so a state code never joins the next word
+  // (for example "MT" + "Montana" becoming "mount montana").
   const words = [
     ...new Set([
-      ...normalize([...names, ...locations, ...keywords].join(' ')).split(' ').filter(Boolean),
+      ...[...names, ...locations, ...keywords].join(' ').split(' ').filter(Boolean),
       s.state.toLowerCase(),
     ]),
   ]
-  return { s, names, words, keywords }
+  // ITT's other campuses are searchable alongside the school name ("ITT Tucson"),
+  // but rank below schools actually located in that city.
+  const campusWords =
+    s.id === 'itt'
+      ? [
+          ...new Set(
+            ittCampuses
+              .flatMap((e) => [normalize(e.city), normalize(states[e.state]), e.state.toLowerCase()])
+              .join(' ')
+              .split(' '),
+          ),
+        ]
+      : []
+  return { s, names, words, keywords, campusWords }
 })
 export function search(term: string) {
   if (!term.trim()) return az
@@ -510,7 +546,7 @@ export function search(term: string) {
   if (!q) return []
   const tokens = q.split(' ')
   const ranked = []
-  for (const { s, names, words, keywords } of index) {
+  for (const { s, names, words, keywords, campusWords } of index) {
     let score = 0
     if (names.includes(q)) score = 9
     else if (
@@ -526,6 +562,11 @@ export function search(term: string) {
     else if (names.some((n) => n.includes(' ' + q))) score = 5.5
     else if (tokens.every((t) => words.some((w) => w.startsWith(t)))) score = 4
     else if (tokens.every((t) => words.some((w) => w.startsWith(t) || close(t, w)))) score = 2
+    else if (
+      campusWords.length &&
+      tokens.every((t) => words.some((w) => w.startsWith(t)) || campusWords.some((w) => w.startsWith(t)))
+    )
+      score = 1.5
     else if (q.length >= 4 && names.some((n) => n.includes(q))) score = 1
     if (score)
       ranked.push({ s, score: score - (s.directoryOnly ? 1.5 : s.change === 'Operating' ? 0.25 : 0) })
@@ -536,17 +577,23 @@ export function search(term: string) {
 // Prefer the longest full name at each position. IPEDS keywords can include common
 // words or marketing terms, so scans only use official names and curated aliases.
 type Branch = { next: Map<string, Branch>; schools: School[] }
-const root: Branch = { next: new Map(), schools: [] }
-for (const { s, names } of index)
-  for (const name of names) {
-    if (name.length < 3) continue
-    let node = root
-    for (const word of name.split(' ')) {
-      if (!node.next.has(word)) node.next.set(word, { next: new Map(), schools: [] })
-      node = node.next.get(word)!
+let trie: Branch | undefined
+// Built on the first scan so page load doesn't pay for it.
+function nameTrie() {
+  if (trie) return trie
+  const root: Branch = { next: new Map(), schools: [] }
+  for (const { s, names } of index)
+    for (const name of names) {
+      if (name.length < 3) continue
+      let node = root
+      for (const word of name.split(' ')) {
+        if (!node.next.has(word)) node.next.set(word, { next: new Map(), schools: [] })
+        node = node.next.get(word)!
+      }
+      node.schools.push(s)
     }
-    node.schools.push(s)
-  }
+  return (trie = root)
+}
 const coursePrefixes = new Set([
   'ACCT',
   'ANTH',
@@ -637,6 +684,9 @@ const noisePrefix =
   /(?:\b(?:acct|account|id|student\s*id|order|invoice|inv|ref|reference|receipt|case|conf|confirmation|ext|extension|course|crn|sec|section|catalog|dept|box|p\.?\s*o\.?\s*box|suite|ste|apt|room|rm|unit|zip|tel|phone|fax|no|num|number)\b\s*[:.#-]*\s*|#\s*)$/i
 const yearCueBefore = /\b(?:last\s+year(?:\s+attended)?|attended|graduated|class\s+of)\b/i
 const yearCueAfter = /\b(?:graduate|graduated)\b/i
+// Dates that describe the document or the student, not attendance.
+const otherDateCue =
+  /(?:\b(?:printed|print\s+date|date\s+printed|date\s+issued|issue\s+date|issued\s+on|copyright|dob|date\s+of\s+birth|birth\s*date|born)\b|©)[^A-Za-z]*$/i
 
 function isStreetNumber(afterLine: string) {
   const m = afterLine.match(
@@ -648,7 +698,9 @@ function isStreetNumber(afterLine: string) {
   if (
     suffix === 'st' &&
     /^\s+[A-Z][a-z]+/.test(rest) &&
-    !/^\s+(?:Suite|Ste|Apt|Unit|Floor|Fl|Room|Rm|Box|Bldg|Building)\b/i.test(rest)
+    !/^\s+(?:Suite|Ste|Apt|Unit|Floor|Fl|Room|Rm|Box|Bldg|Building)\b/i.test(rest) &&
+    // "1950 Main St. Philadelphia, PA" is still an address.
+    !/^\s+[A-Z][a-z]+(?:\s+[A-Z][a-z]+)?,?\s+[A-Z]{2}\b/.test(rest)
   ) {
     return false
   }
@@ -709,6 +761,17 @@ function extractYear(text: string, s: School | undefined) {
     // Street addresses like "1950 Main St" or "2001 N. Oak Ave"
     if (isStreetNumber(afterLine)) continue
 
+    // Printed, issued, copyright and birth dates
+    if (otherDateCue.test(beforeLine.slice(-30))) continue
+
+    // In an attendance range like "Attended 2016-2020", keep only the last year.
+    // An unlabeled range stays ambiguous.
+    if (
+      yearCueBefore.test(beforeLine.slice(-40)) &&
+      /^\s*(?:[-–—]|to|through|thru)\s*(?:18|19|20)\d\d\b/i.test(afterLine)
+    )
+      continue
+
     const preferred =
       yearCueBefore.test(beforeLine.slice(-40)) || yearCueAfter.test(afterLine.slice(0, 25))
     valid.push({ year, preferred })
@@ -724,6 +787,7 @@ function extractYear(text: string, s: School | undefined) {
 export function detect(text: string) {
   const words = normalize(text).split(' ')
   const found = new Set<School>()
+  const root = nameTrie()
   for (let i = 0; i < words.length; i++) {
     let node: Branch | undefined = root
     let longest: School[] = []

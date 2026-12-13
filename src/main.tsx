@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
@@ -39,6 +39,7 @@ import {
   pa,
   directory as allSchools,
   ipedsSource,
+  ittStates,
   operatingCount,
   schools,
   search,
@@ -107,6 +108,22 @@ function Logo() {
 }
 function Header({ path, count, help }: { path: string; count: number; help: () => void }) {
   const [open, setOpen] = useState(false)
+  useEffect(() => {
+    if (!open) return
+    const shut = () => setOpen(false)
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && shut()
+    const onClick = (e: MouseEvent) => {
+      if (!(e.target as Element).closest?.('header')) shut()
+    }
+    window.addEventListener('keydown', onKey)
+    window.addEventListener('hashchange', shut)
+    document.addEventListener('click', onClick)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      window.removeEventListener('hashchange', shut)
+      document.removeEventListener('click', onClick)
+    }
+  }, [open])
   return (
     <header>
       <div className="wrap headerin">
@@ -116,10 +133,11 @@ function Header({ path, count, help }: { path: string; count: number; help: () =
           onClick={() => setOpen(!open)}
           aria-label="Navigation menu"
           aria-expanded={open}
+          aria-controls="sitenav"
         >
           {open ? <X /> : <Menu />}
         </button>
-        <nav className={open ? 'open' : ''} onClick={() => setOpen(false)}>
+        <nav id="sitenav" className={open ? 'open' : ''} onClick={() => setOpen(false)}>
           <a className={!path ? 'active' : ''} href={baseLink}>
             Find records
           </a>
@@ -162,9 +180,10 @@ function Finder() {
   const [value, setValue] = useState('')
   const [focus, setFocus] = useState(false)
   const [index, setIndex] = useState(-1)
-  const results = value.trim() ? search(value) : featured
+  const term = value.trim()
+  const results = useMemo(() => (term ? search(term) : featured), [term])
   const visible = results.slice(0, 5)
-  const directory = '#/directory?q=' + encodeURIComponent(value.trim())
+  const directory = term ? '#/directory?q=' + encodeURIComponent(term) : '#/directory'
   return (
     <div
       className="finder"
@@ -190,7 +209,7 @@ function Finder() {
           role="combobox"
           aria-label="School name or city"
           aria-expanded={focus}
-          aria-controls="matches"
+          aria-controls={focus ? 'matches' : undefined}
           aria-autocomplete="list"
           aria-activedescendant={focus && index >= 0 ? 'option-' + index : undefined}
           onFocus={() => setFocus(true)}
@@ -235,7 +254,7 @@ function Finder() {
       </form>
       {focus && (
         <div className="suggestions" onMouseDown={(e) => e.preventDefault()}>
-          <div className="eyebrow">{value ? 'Matching schools' : 'Featured schools'}</div>
+          <div className="eyebrow">{term ? 'Matching schools' : 'Featured schools'}</div>
           <div id="matches" role="listbox" aria-label="Matching schools">
             {visible.map((s, i) => (
               <a
@@ -257,7 +276,7 @@ function Finder() {
           </div>
           {!results.length && <p>No matches in this directory. Try a former name or city.</p>}
           <a className="all" href={results.length ? directory : '#/directory'}>
-            {value && results.length ? 'See all results' : 'Browse school directory'}{' '}
+            {term && results.length ? 'See all results' : 'Browse school directory'}{' '}
             <ArrowRight size={16} />
           </a>
         </div>
@@ -383,10 +402,11 @@ function Directory({
       '',
   )
   const [limit, setLimit] = useState(20)
-  const all = search(q).filter(
+  const matches = useMemo(() => search(q), [q])
+  const all = matches.filter(
     (s) =>
       (!status || s.change === status) &&
-      (!state || s.state === state || (s.id === 'itt' && state === 'MA')) &&
+      (!state || s.state === state || (s.id === 'itt' && ittStates.has(state))) &&
       (!onlySaved || b.saved.includes(s.id)),
   )
   function update(term: string, region: string, nextStatus = status) {
@@ -439,7 +459,7 @@ function Directory({
       </div>
       <div className="sectionbar">
         <small aria-live="polite">
-          {all.length} {all.length === 1 ? 'listing' : 'listings'}
+          {all.length.toLocaleString('en-US')} {all.length === 1 ? 'listing' : 'listings'}
         </small>
         {(q || state || status) && (
           <button className="link" onClick={() => update('', '', '')}>
@@ -515,10 +535,9 @@ function Record({
   openDraft: (v: string, es: boolean) => void
 }) {
   const [es, setEs] = useState(params.get('lang') === 'es')
-  const [year, setYear] = useState(params.get('year') || '')
-  const [campus, setCampus] = useState(
-    s.campuses?.find((c) => c === params.get('campus')) || s.campuses?.[0] || '',
-  )
+  const [year, setYear] = useState((params.get('year') || '').replace(/\D/g, '').slice(0, 4))
+  // Don't guess a campus: the records office can depend on it.
+  const [campus, setCampus] = useState(s.campuses?.find((c) => c === params.get('campus')) || '')
   const [doc, setDoc] = useState<Doc>(docs.find((d) => d === params.get('record')) || docs[0])
   useEffect(() => {
     const details = new URLSearchParams()
@@ -534,7 +553,8 @@ function Record({
   const operating = s.change === 'Operating'
 
   const source = operating ? result.url : campusSource(s, campus)
-  const alt = s.id === 'briarcliff' ? schools[3] : s.id === 'briarcliffe' ? schools[2] : null
+  const altId = { briarcliff: 'briarcliffe', briarcliffe: 'briarcliff' }[s.id]
+  const alt = altId ? schools.find((other) => other.id === altId) : undefined
   const draft = es
     ? spanishDraft(s, doc, campus, year)
     : `Subject: ${doc} request — ${s.name}
@@ -573,14 +593,17 @@ Thank you,
           <div className="panel form" lang={es ? 'es' : 'en'}>
             <div className="sectionbar">
               <h2>{es ? 'Tus documentos' : 'Your records'}</h2>
-              <button className="link" onClick={() => setEs(!es)}>
+              <button className="link" lang={es ? 'en' : 'es'} onClick={() => setEs(!es)}>
                 {es ? 'English' : 'Español'}
               </button>
             </div>
             {s.campuses && (
               <Dropdown
                 label={s.id === 'itt' ? (es ? 'Estado del campus' : 'Campus state') : 'Campus'}
-                options={s.campuses.map((c) => [c, es ? spanishCampus(c) : c])}
+                options={[
+                  ['', es ? 'Elige tu campus' : 'Select your campus'],
+                  ...s.campuses.map((c): [string, string] => [c, es ? spanishCampus(c) : c]),
+                ]}
                 value={campus}
                 onChange={setCampus}
               />
@@ -703,6 +726,9 @@ Thank you,
 
 function Modal({ children, close }: { children: ReactNode; close: () => void }) {
   const ref = useRef<HTMLDialogElement>(null)
+  // Only close on a click that starts and ends on the backdrop, so selecting
+  // text in the draft and releasing outside doesn't discard it.
+  const pressedBackdrop = useRef(false)
   useEffect(() => {
     const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null
     const dialog = ref.current!
@@ -720,8 +746,12 @@ function Modal({ children, close }: { children: ReactNode; close: () => void }) 
         e.preventDefault()
         close()
       }}
+      onMouseDown={(e) => {
+        pressedBackdrop.current = e.target === ref.current
+      }}
       onClick={(e) => {
-        if (e.target === ref.current) close()
+        if (e.target === ref.current && pressedBackdrop.current) close()
+        pressedBackdrop.current = false
       }}
     >
       <div className="dialogbody">
@@ -736,6 +766,7 @@ function Modal({ children, close }: { children: ReactNode; close: () => void }) 
 function Draft({ text, es }: { text: string; es: boolean }) {
   const [v, set] = useState(text)
   const [status, setStatus] = useState<'copy' | 'copied' | 'manual'>('copy')
+  const area = useRef<HTMLTextAreaElement>(null)
   const labels = es
     ? {
         copy: 'Copiar borrador',
@@ -757,6 +788,7 @@ function Draft({ text, es }: { text: string; es: boolean }) {
           : 'Edit the message, then copy it into your email app. Use the official contact listed by the school or state.'}
       </p>
       <textarea
+        ref={area}
         aria-label={es ? 'Borrador de correo' : 'Email draft'}
         value={v}
         onChange={(e) => {
@@ -771,7 +803,7 @@ function Draft({ text, es }: { text: string; es: boolean }) {
             await navigator.clipboard.writeText(v)
             setStatus('copied')
           } catch {
-            document.querySelector<HTMLTextAreaElement>('dialog textarea')?.select()
+            area.current?.select()
             setStatus('manual')
           }
         }}
@@ -836,18 +868,18 @@ function Help() {
     </>
   )
 }
-function NotFound() {
+function NotFound({ page = false }: { page?: boolean }) {
   return (
     <section className="wrap subpage directory">
       <a className="back" href="#/directory">
         <ArrowLeft size={16} /> School directory
       </a>
-      <h1>School not found</h1>
+      <h1>{page ? 'Page not found' : 'School not found'}</h1>
       <div className="panel empty">
         <Inbox />
         <p>
-          We couldn’t find a school with that address. Try searching the directory by name, former name,
-          or city.
+          We couldn’t find {page ? 'that page' : 'a school with that address'}. Try searching the
+          directory by name, former name, or city.
         </p>
         <a className="link" href="#/directory">
           Browse the school directory <ArrowRight size={16} />
@@ -857,7 +889,7 @@ function NotFound() {
   )
 }
 function App() {
-  const [nav, setNav] = useState(() => ({ hash: location.hash, seq: 0 }))
+  const [nav, setNav] = useState(() => ({ hash: location.hash, seq: 0, focus: false }))
   const [dialog, setDialog] = useState('')
   const [draft, setDraft] = useState({ text: '', es: false })
   const [saved, setSaved] = useState(savedIds)
@@ -866,13 +898,20 @@ function App() {
   const [path, id] = route.split('/')
   const school = path === 'school' ? allSchools.find((s) => s.id === id) : undefined
   const params = new URLSearchParams(query)
+  const known = ['', 'directory', 'saved', 'school', 'map', 'paths', 'links'].includes(path)
+  const mainRef = useRef<HTMLElement>(null)
+  // Move focus to the new page so keyboard and screen reader users start at the top.
+  useEffect(() => {
+    if (nav.focus) mainRef.current?.focus({ preventScroll: true })
+  }, [nav.seq, nav.focus])
   useEffect(() => {
     function change() {
       setNav((prev) => {
         const prevPath = prev.hash.replace(/^#\/?/, '').split('?')[0].split('/')[0]
         const nextPath = location.hash.replace(/^#\/?/, '').split('?')[0].split('/')[0]
-        if (!(prevPath === 'paths' && nextPath === 'paths')) window.scrollTo(0, 0)
-        return { hash: location.hash, seq: prev.seq + 1 }
+        const newPage = !(prevPath === 'paths' && nextPath === 'paths')
+        if (newPage) window.scrollTo(0, 0)
+        return { hash: location.hash, seq: prev.seq + 1, focus: newPage }
       })
       setDialog('')
     }
@@ -891,7 +930,7 @@ function App() {
       path === 'school'
         ? school?.name || 'School not found'
         : path
-          ? titles[path] || 'School directory'
+          ? titles[path] || 'Page not found'
           : 'Find your academic records'
     document.title = pageTitle + ' | Last Registrar'
   }, [path, school])
@@ -917,8 +956,11 @@ function App() {
   const mainKey = path === 'paths' ? 'paths' : `${path}/${id || ''}/${nav.seq}`
   return (
     <>
+      <button className="skip" onClick={() => mainRef.current?.focus()}>
+        Skip to content
+      </button>
       <Header path={path} count={saved.length} help={help} />
-      <main key={mainKey}>
+      <main key={mainKey} ref={mainRef} tabIndex={-1}>
         {path === 'school' ? (
           school ? (
             <Record
@@ -935,6 +977,8 @@ function App() {
           )
         ) : ['map', 'paths', 'links'].includes(path) ? (
           <Explore path={path} params={params} />
+        ) : !known ? (
+          <NotFound page />
         ) : path ? (
           <Directory b={b} onlySaved={path === 'saved'} params={params} />
         ) : (
@@ -961,8 +1005,11 @@ function App() {
           )}
         </Modal>
       )}
+      <div className="visuallyHidden" role="status">
+        {message}
+      </div>
       {message && (
-        <div className="toast" role="status">
+        <div className="toast" aria-hidden="true">
           <Check size={17} />
           {message}
         </div>

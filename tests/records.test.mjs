@@ -124,11 +124,15 @@ test('Campus aliases resolve when a document gives only the city', () => {
   assert.equal(detect('ITT Technical Institute, Norwood').campus, 'Massachusetts')
   assert.equal(detect('ITT Technical Institute, Chattanooga').campus, 'Tennessee')
   assert.equal(detect('ITT Technical Institute, Johnson City').campus, 'Tennessee')
-  assert.equal(detect('ITT Technical Institute, Rancho Cordova, CA').campus, '')
-  assert.equal(detect('ITT Technical Institute, Norwood, OH').campus, '')
-  assert.equal(detect('ITT Technical Institute, Norwood, Ohio').campus, '')
+  // A written state outside Tennessee and Massachusetts selects "Other state".
+  assert.equal(detect('ITT Technical Institute, Rancho Cordova, CA').campus, 'Other state')
+  assert.equal(detect('ITT Technical Institute, Norwood, OH').campus, 'Other state')
+  assert.equal(detect('ITT Technical Institute, Norwood, Ohio').campus, 'Other state')
+  assert.equal(detect('ITT Technical Institute-Tucson, AZ 2012').campus, 'Other state')
+  assert.equal(detect('ITT Technical Institute, Wilmington, North Carolina').campus, 'Other state')
+  // No ITT campus in Delaware, and "MA" after a degree is not a state.
   assert.equal(detect('ITT Technical Institute, Wilmington, DE').campus, '')
-  assert.equal(detect('ITT Technical Institute, Wilmington, North Carolina').campus, '')
+  assert.equal(detect('ITT Technical Institute, B.S. in Electronics, MA Degree').campus, '')
   assert.equal(detect('ITT Technical Institute, Jane Doe, M.A.').campus, '')
   assert.equal(detect('ITT Technical Institute, Norwood, MA').campus, 'Massachusetts')
   assert.equal(detect('ITT Technical Institute, Cordova, TN').campus, 'Tennessee')
@@ -188,4 +192,30 @@ test('Operating aliases and overlapping names keep the right status', () => {
   assert.equal(detect('Temple University').school.id, 'us-temple')
   assert.equal(detect('Tennessee Temple University').school.id, 'temple')
   assert.equal(detect('Tennessee Temple University and Temple University').school, undefined)
+})
+test('State codes and short words do not leak into unrelated searches', () => {
+  // "MT" is Montana, not "Mount".
+  assert.ok(!search('Mount').slice(0, 10).some((s) => s.state === 'MT' && !/mount/i.test(s.name)))
+  assert.ok(!search('Mount').slice(0, 3).some((s) => s.name.includes('Michigan Tech')))
+  assert.equal(search('Mt Ida')[0].name, 'Mount Ida College')
+  // A five-letter query doesn't fuzzy-match every four-letter word.
+  assert.deepEqual(
+    search('uarts').map((s) => s.id),
+    ['uarts'],
+  )
+  // Swapped letters still find the school.
+  assert.equal(search('Haravrd')[0].id, 'us-harvard')
+  // ITT campuses outside Tennessee and Massachusetts are searchable.
+  assert.equal(search('ITT Tucson')[0].id, 'itt')
+  assert.equal(search('ITT Technical Institute-Tucson')[0].id, 'itt')
+  assert.ok(!search('ITT').some((s) => s.id === 'nces-151485'))
+})
+test('Year detection handles ranges, printed dates, birth dates, and addresses', () => {
+  const year = (text) => detect('University of the Arts\n' + text).year
+  assert.equal(year('Attended: 2018-2022'), '2022')
+  assert.equal(year('Attended 1998–2000'), '2000')
+  assert.equal(year('Date of Birth: 05/12/1998\n2020'), '2020')
+  assert.equal(year('Copyright 2023\n2019'), '2019')
+  assert.equal(year('1950 Main St. Philadelphia, PA\n2019'), '2019')
+  assert.equal(year('Graduated: May 2020\nPrinted: 2024'), '2020')
 })

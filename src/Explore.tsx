@@ -20,7 +20,6 @@ import {
   ma,
   relatedSchools,
   locationLabel,
-  ipedsSource,
   guide,
   docs,
   search,
@@ -140,7 +139,7 @@ export function RecordPath({ s, doc, campus, year }: Selection) {
             <small>
               {result.confirmed
                 ? 'Records contact'
-                : s.unavailable
+                : s.unavailable && result.title === 'Records not available'
                   ? 'Official state notice'
                   : 'Check details before ordering'}
             </small>
@@ -243,11 +242,11 @@ function Paths({ params }: { params: URLSearchParams }) {
               </a>
               <a
                 className="sourceLine"
-                href={selected.federal?.names ? ipedsSource(selected.federal.year) : selected.source}
+                href={selected.source}
                 target="_blank"
                 rel="noreferrer"
               >
-                Official source ↗
+                Official source <span aria-hidden="true">↗</span>
               </a>
             </>
           ) : (
@@ -274,6 +273,10 @@ const extraLinks: Record<string, { name: string; href: string }> = {
     href: '#/school/itt?campus=Massachusetts',
   },
 }
+const latestCheck = Object.values(checks).reduce(
+  (latest, c) => (c.checked > latest ? c.checked : latest),
+  '',
+)
 const list = Object.entries(checks)
   .map(([url, c]) => {
     const associated = schools.filter((s) =>
@@ -310,7 +313,7 @@ function Monitor({ params }: { params: URLSearchParams }) {
     <>
       <h1>Link monitor</h1>
       <p>
-        Snapshot from {date(list[0].c.checked)} · {list.length} official links. A successful response
+        Snapshot from {date(latestCheck)} · {list.length} official links. A successful response
         doesn’t guarantee access to a record. Inconclusive checks include timeouts and blocked requests.
       </p>
       <div className="checkFilters">
@@ -335,6 +338,12 @@ function Monitor({ params }: { params: URLSearchParams }) {
           onChange={(e) => {
             setQ(e.target.value)
             setLimit(20)
+            const term = e.target.value.trim()
+            history.replaceState(
+              {},
+              '',
+              '#/links' + (term ? '?' + new URLSearchParams({ q: term }) : ''),
+            )
           }}
           placeholder="School name or web address"
         />
@@ -352,7 +361,7 @@ function Monitor({ params }: { params: URLSearchParams }) {
                 {extra && <a href={extra.href}>{extra.name}</a>}
               </div>
               <a className="sourceLine" href={url} target="_blank" rel="noreferrer">
-                {url} ↗
+                {url} <span aria-hidden="true">↗</span>
               </a>
               {c.destination && <small>Redirects to {c.destination}</small>}
               {c.webReview && (
@@ -386,8 +395,10 @@ function save(name: string, text: string) {
   const a = document.createElement('a')
   a.href = url
   a.download = name + '.txt'
+  document.body.append(a)
   a.click()
-  setTimeout(() => URL.revokeObjectURL(url), 1000)
+  a.remove()
+  setTimeout(() => URL.revokeObjectURL(url), 10_000)
 }
 export function Download({
   s,
@@ -408,7 +419,7 @@ export function Download({
       es ? spanishLocation(s) : locationLabel(s),
       (es ? spanishStatus(s.change) : s.change) + (end ? ' ' + end : ''),
       campus && (es ? spanishCampus(campus) : campus),
-      year && (es ? 'Último año de asistencia ' : 'Last attended ') + year,
+      year && (es ? 'Último año de asistencia: ' : 'Last attended: ') + year,
       es ? documentNames[docs.indexOf(doc)] : doc,
     ].filter(Boolean),
     [
@@ -443,6 +454,7 @@ export function Correction({ school, query }: { school?: School; query?: string 
   const [note, setNote] = useState('')
   const [name, setName] = useState(query || '')
   const [edited, setEdited] = useState(false)
+  const [savedReport, setSavedReport] = useState(false)
   useEffect(() => {
     if (!edited) setName(query || '')
   }, [query, edited])
@@ -473,24 +485,29 @@ export function Correction({ school, query }: { school?: School; query?: string 
         <textarea
           maxLength={1000}
           value={note}
-          onChange={(e) => setNote(e.target.value)}
+          onChange={(e) => {
+            setNote(e.target.value)
+            setSavedReport(false)
+          }}
           placeholder="Describe the issue and include an official source if available."
         />
       </label>
       <button
         className="outlined"
         disabled={!note.trim() || (!school && !name.trim())}
-        onClick={() =>
+        onClick={() => {
           save(
             'directory-report',
             [school?.name || name.trim(), school?.id, school?.source, note.trim()]
               .filter(Boolean)
               .join('\n'),
           )
-        }
+          setSavedReport(true)
+        }}
       >
         Download report
       </button>
+      <small role="status">{savedReport ? 'Report saved to your downloads.' : ''}</small>
     </details>
   )
 }

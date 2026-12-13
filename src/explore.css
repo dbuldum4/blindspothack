@@ -162,6 +162,9 @@
   pointer-events: none;
   width: max-content;
 }
+.tip.below {
+  transform: translate(-50%, 15px);
+}
 .mapSide {
   border-left: 1px solid var(--line);
   display: flex;

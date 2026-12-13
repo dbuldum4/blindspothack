@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { geoAlbersUsa, geoPath } from 'd3-geo'
 import { feature } from 'topojson-client'
 import type { Topology, GeometryCollection } from 'topojson-specification'
@@ -31,6 +31,7 @@ const points = closures
     return {
       href,
       entry,
+      text: normalize(entry.name + ' ' + entry.city),
       coord: projection(entry.point!),
       curated: !school.directoryOnly && (school.id !== 'itt' || campus !== 'Other state'),
     }
@@ -55,6 +56,7 @@ export default function ClosureMap({ params }: { params: URLSearchParams }) {
   const [year, setYear] = useState(() => validYear(params.get('year')))
   const [q, setQ] = useState(params.get('q') || '')
   const [hover, setHover] = useState('')
+  const list = useRef<HTMLDivElement>(null)
   function update(region: string, date: string, term: string) {
     const next = new URLSearchParams()
     if (region) next.set('state', region)
@@ -65,14 +67,19 @@ export default function ClosureMap({ params }: { params: URLSearchParams }) {
     setQ(term)
     setHover('')
     history.replaceState({}, '', '#/map' + (next.size ? '?' + next : ''))
-    document.querySelector('.mapList')?.scrollTo(0, 0)
+    list.current?.scrollTo(0, 0)
   }
   const term = normalize(q)
-  const filtered = points.filter(
-    ({ entry: e }) =>
-      (!year || String(e.end) === year) && (!term || normalize(e.name + ' ' + e.city).includes(term)),
+  const matches = useMemo(
+    () =>
+      points.filter(
+        ({ entry: e, text }) =>
+          (!year || String(e.end) === year) &&
+          (!term || text.includes(term)) &&
+          (!state || e.state === state),
+      ),
+    [year, term, state],
   )
-  const matches = filtered.filter((p) => !state || p.entry.state === state)
   const chosen = matches.find((p) => p.entry.uid === hover)
   const [x, y] = chosen?.coord || []
   return (
@@ -160,7 +167,7 @@ export default function ClosureMap({ params }: { params: URLSearchParams }) {
             </svg>
             {chosen?.coord && (
               <div
-                className="tip"
+                className={'tip' + (y! < 95 ? ' below' : '')}
                 style={{ left: Math.min(78, Math.max(22, x! / 9)) + '%', top: y! / 5.7 + '%' }}
               >
                 {chosen.entry.name} · {chosen.entry.end}
@@ -173,7 +180,7 @@ export default function ClosureMap({ params }: { params: URLSearchParams }) {
           <h2 aria-live="polite">
             {matches.length} {matches.length === 1 ? 'campus' : 'campuses'}
           </h2>
-          <div className="mapList">
+          <div className="mapList" ref={list}>
             {matches.map(({ entry: e, href, curated }) => (
               <a
                 key={e.uid}
