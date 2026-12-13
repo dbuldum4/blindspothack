@@ -39,31 +39,63 @@ function sample() {
   return canvas
 }
 
-async function readCanvas(canvas: HTMLCanvasElement, progress: (message: string) => void) {
+const OCR_TIMEOUT_MS = 30_000
+
+async function readCanvas(
+  canvas: HTMLCanvasElement,
+  progress: (message: string) => void,
+  signal: AbortSignal,
+) {
   const { createWorker, OEM } = await import('tesseract.js')
+  if (signal.aborted) throw new Error('aborted')
   const root = location.origin + '/ocr'
-  const worker = await createWorker('eng', OEM.LSTM_ONLY, {
+  let worker: Awaited<ReturnType<typeof createWorker>> | null = null
+  let timer: number | undefined
+  let fail!: (err: unknown) => void
+  const cancel = new Promise<never>((_, reject) => {
+    fail = reject
+    signal.addEventListener('abort', () => reject(new Error('aborted')), { once: true })
+    timer = window.setTimeout(() => reject(new Error('timeout')), OCR_TIMEOUT_MS)
+  })
+  const creating = createWorker('eng', OEM.LSTM_ONLY, {
     workerPath: root + '/worker.min.js',
     corePath: root + '/tesseract-core-lstm.wasm.js',
     langPath: root,
     logger: (e) => {
-      if (e.status === 'recognizing text')
+      if (!signal.aborted && e.status === 'recognizing text')
         progress('Reading text · ' + Math.floor(e.progress * 100) + '%')
     },
-    errorHandler: () => progress('Could not read the document.'),
+    errorHandler: (err) => fail(err instanceof Error ? err : new Error(String(err))),
   })
+  creating.then(
+    (w) => {
+      if (signal.aborted) w.terminate().catch(() => {})
+      else worker = w
+    },
+    () => {},
+  )
   try {
-    return (await worker.recognize(canvas)).data.text
+    worker = await Promise.race([creating, cancel])
+    const result = await Promise.race([worker.recognize(canvas), cancel])
+    return result.data.text
   } finally {
-    await worker.terminate()
+    clearTimeout(timer)
+    const w = worker
+    worker = null
+    if (w) await w.terminate().catch(() => {})
+    else
+      creating.then(
+        (late) => late.terminate().catch(() => {}),
+        () => {},
+      )
   }
 }
 async function loadPage(file: File) {
   const canvas = document.createElement('canvas')
   if (file.size > 15 * 1024 * 1024) throw Error('too large')
   if (file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf')) {
-    const pdf = await import('pdfjs-dist')
-    const worker = await import('pdfjs-dist/build/pdf.worker.min.mjs?url')
+    const pdf = await import('pdfjs-dist/legacy/build/pdf.mjs')
+    const worker = await import('pdfjs-dist/legacy/build/pdf.worker.min.mjs?url')
     pdf.GlobalWorkerOptions.workerSrc = worker.default
     const task = pdf.getDocument({ data: await file.arrayBuffer(), useSystemFonts: true })
     try {
@@ -76,7 +108,7 @@ async function loadPage(file: File) {
       canvas.width = viewport.width
       canvas.height = viewport.height
       await page.render({ canvas, viewport }).promise
-      return { canvas, text: detect(text).school ? text : '' }
+      return { canvas, text: detect(text).candidates.length > 0 ? text : '' }
     } finally {
       await task.destroy()
     }
@@ -105,24 +137,30 @@ export default function Scan({ close }: { close: () => void }) {
   const [candidates, setCandidates] = useState<School[]>([])
   const [campus, setCampus] = useState('')
   const selected = schools.find((s) => s.id === school)
-  const active = useRef(true)
+  const controller = useRef<AbortController | null>(null)
   useEffect(
     () => () => {
-      active.current = false
+      controller.current?.abort()
     },
     [],
   )
   async function scan(file?: File) {
     if (busy) return
+    controller.current?.abort()
+    const ctrl = new AbortController()
+    controller.current = ctrl
     error('')
     status('Preparing document…')
     setPreview('')
     try {
       const { canvas, text } = file ? await loadPage(file) : { canvas: sample(), text: '' }
-      if (!active.current) return
+      if (ctrl.signal.aborted) return
       setPreview(canvas.toDataURL('image/jpeg', 0.65))
-      status('Loading local text recognition…')
-      const result = detect(text || (await readCanvas(canvas, status)))
+      const recognized =
+        text ||
+        (status('Loading local text recognition…'), await readCanvas(canvas, status, ctrl.signal))
+      if (ctrl.signal.aborted) return
+      const result = detect(recognized)
       setQuery('')
       setYear(result.year)
       setCandidates(result.candidates)
@@ -130,13 +168,15 @@ export default function Scan({ close }: { close: () => void }) {
       setCampus(result.campus)
       setDone(true)
     } catch {
+      if (ctrl.signal.aborted) return
+      setPreview('')
       error(
         file && file.size > 15 * 1024 * 1024
           ? 'Please choose a file smaller than 15 MB.'
           : 'Unable to read the file. Try a clear photo or an unlocked PDF.',
       )
     } finally {
-      status('')
+      if (!ctrl.signal.aborted) status('')
     }
   }
   return (
