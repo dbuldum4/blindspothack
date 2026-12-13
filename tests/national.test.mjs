@@ -38,6 +38,9 @@ test('Federal listings route to directory or agency guidance without asserting a
   assert.equal(search('MIT')[0].id, 'us-mit')
   assert.equal(search('College of Saint Rose')[0].change, 'Closed')
   assert.equal(search('University of the Arts')[0].id, 'uarts')
+  assert.ok(!search('Inc.').some((s) => s.federal?.uid === '172033'))
+  assert.ok(!search('LLC').some((s) => s.federal?.uid === '430306'))
+  assert.ok(!search('N/A').some((s) => s.federal?.uid === '444468'))
 })
 test('Old names preserve a single UNITID, and scans can find them', () => {
   const name = 'Connecticut Center for Massage Therapy-Newington'

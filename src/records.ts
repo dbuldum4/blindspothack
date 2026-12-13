@@ -306,9 +306,12 @@ export const normalize = (s: string) =>
   s
     .toLowerCase()
     .normalize('NFD')
-    .replace(/[\u0300-\u036f'’ʻ.]/g, '')
+    .replace(/[\u0300-\u036f'‘’ʻ.]/g, '')
+    .replace(/&/g, ' and ')
     .replace(/[^a-z0-9]+/g, ' ')
     .trim()
+    .replace(/\bst\b/g, 'saint')
+    .replace(/\bmt\b/g, 'mount')
 export const locationLabel = (s: School) =>
   s.id === 'itt'
     ? 'Multiple campuses, US'
@@ -325,13 +328,93 @@ function close(word: string, other: string) {
   return word.slice(i + (word.length === other.length ? 1 : 0)) === other.slice(i + 1)
 }
 const ittRegions: Record<string, string[]> = {
-  Tennessee: ['tn', 'tennessee', 'knoxville', 'nashville', 'cordova', 'memphis'],
+  Tennessee: [
+    'tn',
+    'tennessee',
+    'knoxville',
+    'nashville',
+    'cordova',
+    'memphis',
+    'chattanooga',
+    'johnson city',
+  ],
   Massachusetts: ['ma', 'massachusetts', 'norwood', 'wilmington'],
 }
+const ittAmbiguousCities = new Set(['cordova', 'norwood', 'wilmington'])
+const ittStateCode: Record<string, string> = { Tennessee: 'TN', Massachusetts: 'MA' }
+const ambiguousStateCodes = new Set([
+  'AL',
+  'CO',
+  'CT',
+  'DC',
+  'HI',
+  'ID',
+  'IN',
+  'LA',
+  'MA',
+  'MD',
+  'ME',
+  'MS',
+  'MT',
+  'NE',
+  'OK',
+  'OR',
+  'PA',
+])
+const stateNamePatterns = Object.entries(states).map(([code, name]) => ({
+  code,
+  norm: ' ' + normalize(name) + ' ',
+}))
+function stripDegreeInitials(text: string) {
+  return text
+    .replace(/(?<![A-Za-z])M\.A\.?(?![A-Za-z])/gi, ' ')
+    .replace(/(?<![A-Za-z])[A-Za-z]\.(?:[A-Za-z]\.)+/g, ' ')
+}
+function explicitStates(text: string) {
+  const found = new Set<string>()
+  const stripped = stripDegreeInitials(text)
+  const clean = ' ' + normalize(stripped) + ' '
+  for (const { code, norm } of stateNamePatterns) {
+    if (clean.includes(norm)) found.add(code)
+  }
+  const allCaps = stripped === stripped.toUpperCase()
+  for (const m of stripped.matchAll(/(?<![A-Za-z.])([A-Za-z]{2})(?![A-Za-z.])/g)) {
+    const raw = m[1]
+    const code = raw.toUpperCase()
+    if (!states[code]) continue
+    const before = stripped.slice(Math.max(0, m.index! - 6), m.index!)
+    const after = stripped.slice(m.index! + 2, m.index! + 12)
+    const inAddress = /,\s*$/.test(before) || /^\s+\d{5}\b/.test(after)
+    if (
+      inAddress ||
+      (raw === code && !ambiguousStateCodes.has(code) && (!allCaps || code !== 'OH'))
+    ) {
+      found.add(code)
+    }
+  }
+  return found
+}
 export function matchCampus(s: School, text: string) {
-  const clean = ' ' + normalize(text) + ' '
+  const clean = ' ' + normalize(stripDegreeInitials(text)) + ' '
+  if (s.id === 'itt') {
+    const mentioned = explicitStates(text)
+    const matched = s.campuses?.filter((c) => {
+      const regionCode = ittStateCode[c]
+      const words = ittRegions[c] || []
+      return words.some((word) => {
+        const w = normalize(word)
+        if (!clean.includes(' ' + w + ' ')) return false
+        if (ittAmbiguousCities.has(w)) {
+          if (w === 'cordova' && clean.includes(' rancho cordova ')) return false
+          if (mentioned.size > 0 && !mentioned.has(regionCode)) return false
+        }
+        return true
+      })
+    })
+    return matched?.length === 1 ? matched[0] : ''
+  }
   const matched = s.campuses?.filter((c) => {
-    const words = s.id === 'itt' ? ittRegions[c] || [] : c.split(/ \(formerly |\)/).filter(Boolean)
+    const words = c.split(/ \(formerly |\)/).filter(Boolean)
     return words.some((word) => clean.includes(' ' + normalize(word) + ' '))
   })
   return matched?.length === 1 ? matched[0] : ''
@@ -378,6 +461,19 @@ for (const entry of ipeds as unknown as Federal[]) {
 }
 export const statuses = [...new Set(directory.map((s) => s.change))].sort()
 const az = [...directory].sort((a, b) => a.name.localeCompare(b.name))
+const junkKeywords = new Set([
+  'inc',
+  'llc',
+  'corp',
+  'ltd',
+  'co',
+  'n a',
+  'na',
+  'none',
+  'dba',
+  'd b a',
+])
+const ittRegionWords = Object.values(ittRegions).flat().map(normalize)
 const index = az.map((s) => {
   const names = [
     ...new Set(
@@ -386,30 +482,48 @@ const index = az.map((s) => {
         .map((n) => normalize(n!)),
     ),
   ]
-  const keywords = s.federal?.keywords?.map(normalize) || []
+  const keywords = (s.federal?.keywords || [])
+    .map(normalize)
+    .filter((k) => k && !junkKeywords.has(k))
   const locations = [
     s.city,
     s.state,
     states[s.state],
     ...(s.id === 'itt' ? Object.values(ittRegions).flat() : s.campuses || []),
   ]
-  const words = normalize([...names, ...locations, ...keywords].join(' ')).split(' ')
+  const words = [
+    ...new Set([
+      ...normalize([...names, ...locations, ...keywords].join(' ')).split(' ').filter(Boolean),
+      s.state.toLowerCase(),
+    ]),
+  ]
   return { s, names, words, keywords }
 })
 export function search(term: string) {
+  if (!term.trim()) return az
+  const rawState = term.trim().toUpperCase()
+  const isStateCode = /^[A-Z]{2}$/.test(rawState) && Boolean(states[rawState])
   const q = normalize(term)
-  if (!q) return az
+  if (!q) return []
   const tokens = q.split(' ')
   const ranked = []
   for (const { s, names, words, keywords } of index) {
     let score = 0
     if (names.includes(q)) score = 9
-    else if (s.id === 'itt' && Object.values(ittRegions).flat().includes(q)) score = 4.7
-    else if (keywords.includes(q)) score = 7
+    else if (
+      isStateCode &&
+      (s.state === rawState || (s.id === 'itt' && (rawState === 'TN' || rawState === 'MA')))
+    )
+      score = 8.6
+    else if (keywords.includes(q)) score = 7.5
+    else if (names.some((n) => n.startsWith(q + ' '))) score = 7
+    else if (names.some((n) => n.includes(' ' + q + ' ') || n.endsWith(' ' + q))) score = 6.5
     else if (names.some((n) => n.startsWith(q))) score = 6
-    else if (names.some((n) => n.includes(q))) score = 5
-    else if (tokens.every((t) => words.some((w) => w.startsWith(t)))) score = 3
-    else if (tokens.every((t) => words.some((w) => w.startsWith(t) || close(t, w)))) score = 1
+    else if (s.id === 'itt' && ittRegionWords.includes(q)) score = 5.8
+    else if (names.some((n) => n.includes(' ' + q))) score = 5.5
+    else if (tokens.every((t) => words.some((w) => w.startsWith(t)))) score = 4
+    else if (tokens.every((t) => words.some((w) => w.startsWith(t) || close(t, w)))) score = 2
+    else if (q.length >= 4 && names.some((n) => n.includes(q))) score = 1
     if (score)
       ranked.push({ s, score: score - (s.directoryOnly ? 1.5 : s.change === 'Operating' ? 0.25 : 0) })
   }
@@ -430,6 +544,178 @@ for (const { s, names } of index)
     }
     node.schools.push(s)
   }
+const coursePrefixes = new Set([
+  'ACCT',
+  'ANTH',
+  'ARCH',
+  'ART',
+  'ASTR',
+  'BIO',
+  'BIOL',
+  'BUS',
+  'BUSI',
+  'CHEM',
+  'CHM',
+  'CIS',
+  'COMM',
+  'COMP',
+  'CS',
+  'CSC',
+  'CSCI',
+  'DES',
+  'ECE',
+  'ECO',
+  'ECON',
+  'ED',
+  'EDU',
+  'EDUC',
+  'EE',
+  'ENG',
+  'ENGL',
+  'ENGR',
+  'ENV',
+  'FIN',
+  'FREN',
+  'GEOG',
+  'GEOL',
+  'GERM',
+  'HIS',
+  'HIST',
+  'HUM',
+  'IS',
+  'IT',
+  'LAW',
+  'MAT',
+  'MATH',
+  'ME',
+  'MED',
+  'MGT',
+  'MIS',
+  'MKT',
+  'MTH',
+  'MUS',
+  'NUR',
+  'NURS',
+  'PHIL',
+  'PHY',
+  'PHYS',
+  'POL',
+  'POLI',
+  'POLS',
+  'PSY',
+  'PSYC',
+  'REL',
+  'SOC',
+  'SOCI',
+  'SPAN',
+  'STAT',
+  'THEO',
+])
+const monthOrTerm = new Set([
+  'JAN',
+  'FEB',
+  'MAR',
+  'APR',
+  'MAY',
+  'JUN',
+  'JUL',
+  'AUG',
+  'SEP',
+  'SEPT',
+  'OCT',
+  'NOV',
+  'DEC',
+  'FALL',
+  'SPR',
+  'SUM',
+  'WIN',
+])
+const noisePrefix =
+  /(?:\b(?:acct|account|id|student\s*id|order|invoice|inv|ref|reference|receipt|case|conf|confirmation|ext|extension|course|crn|sec|section|catalog|dept|box|p\.?\s*o\.?\s*box|suite|ste|apt|room|rm|unit|zip|tel|phone|fax|no|num|number)\b\s*[:.#-]*\s*|#\s*)$/i
+const yearCueBefore = /\b(?:last\s+year(?:\s+attended)?|attended|graduated|class\s+of)\b/i
+const yearCueAfter = /\b(?:graduate|graduated)\b/i
+
+function isStreetNumber(afterLine: string) {
+  const m = afterLine.match(
+    /^\s+(?:[NSEW]\.?\s+)?(?:[A-Za-z0-9'.-]+\s+){1,3}(st|street|ave|avenue|rd|road|blvd|boulevard|dr|drive|ln|lane|ct|court|way|pl|place|pkwy|parkway|hwy|highway|cir|circle|ter|terrace|trl|trail|pike|plaza|sq|square|loop|rte|route|tpke|turnpike)\.?(?=$|[\s,;:])/i,
+  )
+  if (!m) return false
+  const suffix = m[1].toLowerCase()
+  const rest = afterLine.slice(m[0].length)
+  if (
+    suffix === 'st' &&
+    /^\s+[A-Z][a-z]+/.test(rest) &&
+    !/^\s+(?:Suite|Ste|Apt|Unit|Floor|Fl|Room|Rm|Box|Bldg|Building)\b/i.test(rest)
+  ) {
+    return false
+  }
+  return true
+}
+
+function extractYear(text: string, s: School | undefined, campus: string) {
+  const currentYear = new Date().getFullYear()
+  const closedEnd = s && s.change === 'Closed' ? campusEnd(s, campus) : undefined
+  const maxYear = closedEnd ? Math.min(currentYear, closedEnd) : currentYear
+  const valid: { year: string; preferred: boolean }[] = []
+
+  for (const m of text.matchAll(/\b((?:18|19|20)\d\d)\b/g)) {
+    const year = m[1]
+    if (Number(year) > maxYear) continue
+    const start = m.index!
+    const end = start + 4
+    const lineStart = text.lastIndexOf('\n', start - 1) + 1
+    const lineEndIdx = text.indexOf('\n', end)
+    const lineEnd = lineEndIdx === -1 ? text.length : lineEndIdx
+    const beforeLine = text.slice(lineStart, start)
+    const afterLine = text.slice(end, lineEnd)
+
+    // Phone numbers (e.g. 555-2000, (865) 555-2000, 865.555.2000, 1800-555-1234)
+    if (/(?:\(\d{3}\)\s*|\b\d{3}[-.\s])\d{3}[-.\s]+$/.test(beforeLine)) continue
+    if (/\b\d{3}[-.]$/.test(beforeLine)) continue
+    if (/^[-.]\d{3}[-.]\d{4}\b/.test(afterLine)) continue
+
+    // Hyphenated IDs / ZIP+4 / non-year codes (preserving year ranges 1989-1999 and ISO dates 2000-05-15)
+    const prevDigits = beforeLine.match(/\b(\d+)-$/)
+    if (prevDigits && !/^(?:18|19|20)\d\d$/.test(prevDigits[1])) continue
+    const nextDigits = afterLine.match(/^-(\d+)\b/)
+    if (nextDigits && nextDigits[1].length >= 3 && !/^(?:18|19|20)\d\d$/.test(nextDigits[1]))
+      continue
+    const prevAlpha = beforeLine.match(/\b([A-Za-z]{2,5})-$/)
+    if (prevAlpha && !monthOrTerm.has(prevAlpha[1].toUpperCase())) continue
+
+    // Account, ID, box, room, course, or phone labels
+    if (noisePrefix.test(beforeLine)) continue
+
+    // Course codes like "CS 2010", "MATH 1950", or "DEPT 2001 - Intro..."
+    const deptMatch = beforeLine.match(/\b([A-Z]{2,4})\s+$/)
+    if (deptMatch) {
+      const dept = deptMatch[1]
+      if (
+        coursePrefixes.has(dept) ||
+        (/^\s*(?:[-–—:]|\b(?:intro|introduction|principles|fundamentals|advanced|seminar|lab|credits?|cr\.?|hrs?|hours?|grade)\b)/i.test(
+          afterLine,
+        ) &&
+          !states[dept])
+      ) {
+        continue
+      }
+    }
+
+    // Street addresses like "1950 Main St" or "2001 N. Oak Ave"
+    if (isStreetNumber(afterLine)) continue
+
+    const preferred =
+      yearCueBefore.test(beforeLine.slice(-40)) || yearCueAfter.test(afterLine.slice(0, 25))
+    valid.push({ year, preferred })
+  }
+
+  const preferredYears = [...new Set(valid.filter((v) => v.preferred).map((v) => v.year))]
+  if (preferredYears.length === 1) return preferredYears[0]
+  if (preferredYears.length > 1) return ''
+  const allYears = [...new Set(valid.map((v) => v.year))]
+  return allYears.length === 1 ? allYears[0] : ''
+}
+
 export function detect(text: string) {
   const words = normalize(text).split(' ')
   const found = new Set<School>()
@@ -446,10 +732,10 @@ export function detect(text: string) {
     longest.forEach((s) => found.add(s))
   }
   const candidates = [...found]
-  const years = [...new Set(text.match(/\b(?:18|19|20)\d\d\b/g))]
   const s = candidates.length === 1 ? candidates[0] : undefined
   const campus = s ? matchCampus(s, text) : ''
-  return { school: s, candidates, year: years.length === 1 ? years[0] : '', campus }
+  const year = extractYear(text, s, campus)
+  return { school: s, candidates, year, campus }
 }
 
 export const campusEnd = (s: School, campus: string) =>

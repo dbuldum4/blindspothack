@@ -34,6 +34,21 @@ test('Similar schools stay distinct and aliases work', () => {
   assert.equal(search('UArts')[0].id, 'uarts')
   assert.equal(search('philadelpia')[0].id, 'uarts')
   assert.equal(search('Not a known institution').length, 0)
+  assert.equal(search('!!!').length, 0)
+  assert.equal(search('🎓').length, 0)
+  assert.ok(search('').length > 6000)
+  assert.ok(!search('ITT').slice(0, 5).some((s) => s.name.includes('Pittsburgh')))
+  assert.ok(!search('UF').some((s) => s.name.includes('Tufts')))
+  assert.ok(!search('OSU').some((s) => s.name.includes('Cosumnes')))
+  assert.ok(!search('Art').slice(0, 5).some((s) => s.name.includes('Sacred Heart')))
+  assert.ok(search('PA').slice(0, 5).every((s) => s.state === 'PA'))
+  assert.ok(search('CA').slice(0, 5).every((s) => s.state === 'CA'))
+  assert.ok(search('MT').slice(0, 5).every((s) => s.state === 'MT'))
+  assert.equal(search('Moore College of Art and Design')[0].id, 'us-moore')
+  assert.equal(search('Moore College of Art & Design')[0].id, 'us-moore')
+  assert.equal(search('St. Rose')[0].id, 'saint-rose')
+  assert.equal(search('Mt. Ida')[0].id, 'mountida')
+  assert.equal(search('Young Men‘s Christian Association')[0].id, 'ymcac')
 })
 test('ITT year and campus conditions, including missing and invalid years', () => {
   const itt = find('itt')
@@ -87,9 +102,34 @@ test('Scans recognize aliases and avoid guessing across years or unknown schools
   assert.equal(detect('University of the Arts 1989-1999').year, '')
   assert.equal(detect('2021 Nyack College').school.id, 'alliance')
   assert.equal(detect('1999 Unknown School').school, undefined)
+  assert.equal(
+    detect(
+      'ITT Technical Institute\nKnoxville, Tennessee\nAcademic Records Office\nLast year attended: 2000\nSAMPLE DOCUMENT / FOR DEMONSTRATION ONLY',
+    ).year,
+    '2000',
+  )
+  assert.equal(
+    detect(
+      'ITT Technical Institute\nFounded 1969\n1950 Main St\n(865) 555-2004\nAccount #1998\nCS 2010\nGraduated: 2000\nPrinted 2024',
+    ).year,
+    '2000',
+  )
+  assert.equal(detect('ITT Technical Institute\nKnoxville, TN\nPrinted 2024').year, '')
+  assert.equal(detect('Massachusetts Institute of Technology\nExpires 2099\n2021').year, '2021')
+  assert.equal(detect('ITT Technical Institute\nFounded 1969\nClass of 2004').year, '2004')
 })
 test('Campus aliases resolve when a document gives only the city', () => {
   assert.equal(detect('ITT Technical Institute, Norwood').campus, 'Massachusetts')
+  assert.equal(detect('ITT Technical Institute, Chattanooga').campus, 'Tennessee')
+  assert.equal(detect('ITT Technical Institute, Johnson City').campus, 'Tennessee')
+  assert.equal(detect('ITT Technical Institute, Rancho Cordova, CA').campus, '')
+  assert.equal(detect('ITT Technical Institute, Norwood, OH').campus, '')
+  assert.equal(detect('ITT Technical Institute, Norwood, Ohio').campus, '')
+  assert.equal(detect('ITT Technical Institute, Wilmington, DE').campus, '')
+  assert.equal(detect('ITT Technical Institute, Wilmington, North Carolina').campus, '')
+  assert.equal(detect('ITT Technical Institute, Jane Doe, M.A.').campus, '')
+  assert.equal(detect('ITT Technical Institute, Norwood, MA').campus, 'Massachusetts')
+  assert.equal(detect('ITT Technical Institute, Cordova, TN').campus, 'Tennessee')
   assert.equal(detect('Briarcliffe College, Patchogue').campus, 'Bohemia (formerly Patchogue)')
   assert.deepEqual(
     search('Knoxville')
